@@ -1211,9 +1211,8 @@ function makeReverb(ctx, sec, decay){
     var cv = ctx.createConvolver(); cv.buffer = buf; return cv;
   } catch (e) { return null; }
 }
-/* 📯 뿔나팔 팡파르 — G3 → D4 → G4 상행 5도·옥타브 화음 (약 1.5초) */
-function synthHornFanfare(ctx){
-  var t0 = ctx.currentTime + 0.02;
+/* 📯 뿔나팔 팡파르 한 번 — G3 → D4 → G4 상행 5도·옥타브 화음 (약 1.5초) */
+function hornBlast(ctx, t0){
   var master = ctx.createGain();
   master.gain.setValueAtTime(0.0001, t0);
   master.gain.exponentialRampToValueAtTime(0.9, t0 + 0.05);
@@ -1259,6 +1258,12 @@ function synthHornFanfare(ctx){
     o1.stop(end + 0.16); o2.stop(end + 0.16);
   });
   lfo.start(t0); lfo.stop(t0 + 1.5);
+}
+/* 📯 뿔나팔 팡파르 — 두 번 연속 (2차는 1차 시작 1.6초 뒤, 1차 여운이 풀리는 바로 그 지점) */
+function synthHornFanfare(ctx){
+  var t0 = ctx.currentTime + 0.02;
+  hornBlast(ctx, t0);
+  hornBlast(ctx, t0 + 1.6);
 }
 /* 🔔 일반 알림음 — 부드러운 사인 벨 두 음 (약 0.8초) */
 function synthNormalChime(ctx){

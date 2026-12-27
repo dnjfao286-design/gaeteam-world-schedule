@@ -1,5 +1,5 @@
 /* 우리가 개팀 월드 스케줄 — Service Worker */
-const CACHE = 'gaeteam-schedule-v3';
+const CACHE = 'gaeteam-schedule-v4';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './og-image.png'];
 
 self.addEventListener('install', (e) => {
