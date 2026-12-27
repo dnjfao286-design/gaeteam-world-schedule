@@ -381,6 +381,17 @@ textarea.inp{resize:vertical; min-height:74px; font-size:15.5px; line-height:1.4
       </div>
 
       <div class="card">
+        <div class="card-h">🔊 알림 소리 <span class="r hint" id="soundSum"></span></div>
+        <div class="card-p">보스 알림·테스트 알림·앱이 열려 있을 때 받는 푸시에 이 소리가 울려요. (직접 합성한 오리지널 소리)</div>
+        <div class="chips" id="soundChips">
+          <button type="button" class="chip" data-sound="horn">📯 뿔나팔 팡파르</button>
+          <button type="button" class="chip" data-sound="normal">🔔 일반 알림음</button>
+        </div>
+        <button type="button" class="btn-line" id="btnPreviewSound" style="margin-top:9px">▶ 미리 듣기</button>
+        <div class="card-p" style="margin:8px 0 0">(앱이 열려 있을 때 선택 소리가 울리고, 완전히 닫힌 백그라운드 푸시는 휴대폰 기본 알림음으로 와요.)</div>
+      </div>
+
+      <div class="card">
         <div class="card-h">🗂 알림 받을 스케줄 선택 <span class="r hint" id="selSum"></span></div>
         <div class="card-p">받고 싶은 스케줄만 콕 집어서 켜세요! 카테고리를 누르면 그 카테고리 전체가 켜지고/꺼져요. (🔔 = 켜짐)</div>
         <div class="btn-row">
@@ -596,7 +607,7 @@ function buildDefaultItems(){
 
 /* ---------- 설정 (localStorage, 기기별) ---------- */
 var SETTINGS_KEY = 'gt_settings_v1';
-var DEFAULT_SETTINGS = { leads:[10], itemsOff:{}, quietOn:false, quietStart:'09:00', quietEnd:'18:00', allowQuietLord:false, pushOn:true };
+var DEFAULT_SETTINGS = { leads:[10], itemsOff:{}, quietOn:false, quietStart:'09:00', quietEnd:'18:00', allowQuietLord:false, pushOn:true, sound:'horn' };
 var S = {
   tab:'today', weekDay:null,
   settings:null, payload:null, savedAt:0, syncedAt:0, fromCache:false, fetchErr:false,
@@ -616,6 +627,7 @@ function loadSettings(){
   } catch (e) {}
   if (!Array.isArray(st.leads)) st.leads = [10];
   if (!st.itemsOff) st.itemsOff = {};
+  if (st.sound !== 'normal' && st.sound !== 'horn') st.sound = 'horn';
   return st;
 }
 function saveSettings(){ try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(S.settings)); } catch (e) {} }
@@ -1037,6 +1049,11 @@ function renderAlarmTab(){
   $('ckQuietLord').checked = !!st.allowQuietLord;
   $('quietStart').disabled = !st.quietOn; $('quietEnd').disabled = !st.quietOn; $('ckQuietLord').disabled = !st.quietOn;
 
+  /* 알림 소리 */
+  var snd = currentSound();
+  document.querySelectorAll('#soundChips .chip').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-sound') === snd); });
+  $('soundSum').textContent = snd === 'normal' ? '🔔 일반 알림음' : '📯 뿔나팔 팡파르';
+
   renderSelection();
 }
 
@@ -1174,21 +1191,108 @@ function unlockAudio(){
   } catch (e) {}
 }
 document.addEventListener('pointerdown', unlockAudio, { passive:true });
-function chime(kind){
-  if (!audioCtx) return;
+/* ---------- 알림 소리 (Web Audio 자체 합성 · 외부 음원 파일 없음) ---------- */
+function currentSound(){ var v = S.settings && S.settings.sound; return v === 'normal' ? 'normal' : 'horn'; }
+function ensureAudioCtx(){
   try {
-    var seq = kind === 'lord' ? [[880,0],[1174.66,0.16],[1568,0.32]] : [[987.77,0],[1318.51,0.17]];
-    var t0 = audioCtx.currentTime + 0.02;
-    seq.forEach(function(p){
-      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
-      o.type = 'triangle'; o.frequency.value = p[0];
-      g.gain.setValueAtTime(0.0001, t0 + p[1]);
-      g.gain.exponentialRampToValueAtTime(0.22, t0 + p[1] + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + p[1] + 0.38);
-      o.connect(g); g.connect(audioCtx.destination);
-      o.start(t0 + p[1]); o.stop(t0 + p[1] + 0.42);
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') { var pr = audioCtx.resume(); if (pr && pr.catch) pr.catch(function(){}); }
+    return audioCtx;
+  } catch (e) { return null; }
+}
+function makeReverb(ctx, sec, decay){
+  try {
+    var rate = ctx.sampleRate, len = Math.max(1, Math.floor(rate * sec));
+    var buf = ctx.createBuffer(2, len, rate);
+    for (var ch = 0; ch < 2; ch++) {
+      var d = buf.getChannelData(ch);
+      for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
+    }
+    var cv = ctx.createConvolver(); cv.buffer = buf; return cv;
+  } catch (e) { return null; }
+}
+/* 📯 뿔나팔 팡파르 — G3 → D4 → G4 상행 5도·옥타브 화음 (약 1.5초) */
+function synthHornFanfare(ctx){
+  var t0 = ctx.currentTime + 0.02;
+  var master = ctx.createGain();
+  master.gain.setValueAtTime(0.0001, t0);
+  master.gain.exponentialRampToValueAtTime(0.9, t0 + 0.05);
+  master.gain.setValueAtTime(0.9, t0 + 1.18);
+  master.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.5);
+  master.connect(ctx.destination);
+  var rev = makeReverb(ctx, 0.9, 2.6);
+  if (rev) { var wet = ctx.createGain(); wet.gain.value = 0.28; master.connect(rev); rev.connect(wet); wet.connect(ctx.destination); }
+  /* 비브라토 */
+  var lfo = ctx.createOscillator(); lfo.type = 'sine'; lfo.frequency.value = 5.4;
+  var lfoGain = ctx.createGain(); lfoGain.gain.value = 6; lfo.connect(lfoGain);
+  var notes = [
+    { f:196.00, at:0.00, dur:0.34, v:0.30 }, /* G3 */
+    { f:293.66, at:0.26, dur:0.34, v:0.30 }, /* D4 */
+    { f:392.00, at:0.52, dur:0.82, v:0.34 }, /* G4 */
+    { f:293.66, at:0.52, dur:0.82, v:0.18 }, /* D4 */
+    { f:196.00, at:0.52, dur:0.82, v:0.20 }, /* G3 */
+    { f:783.99, at:0.52, dur:0.66, v:0.06 }  /* G5 */
+  ];
+  notes.forEach(function(n){
+    var start = t0 + n.at, end = start + n.dur;
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, start);
+    g.gain.exponentialRampToValueAtTime(n.v, start + 0.045);
+    g.gain.setValueAtTime(n.v * 0.86, start + n.dur * 0.55);
+    g.gain.exponentialRampToValueAtTime(0.0001, end + 0.12);
+    var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 1.1;
+    lp.frequency.setValueAtTime(420, start);
+    lp.frequency.exponentialRampToValueAtTime(2600, start + 0.07);
+    lp.frequency.exponentialRampToValueAtTime(1500, start + 0.28);
+    if (n.at > 0.4) lp.frequency.exponentialRampToValueAtTime(900, end + 0.10);
+    var o1 = ctx.createOscillator(); o1.type = 'sawtooth';
+    o1.frequency.setValueAtTime(n.f * 0.996, start); o1.frequency.exponentialRampToValueAtTime(n.f, start + 0.09);
+    var o2 = ctx.createOscillator(); o2.type = 'triangle';
+    o2.frequency.setValueAtTime(n.f * 1.004, start); o2.frequency.exponentialRampToValueAtTime(n.f, start + 0.09);
+    try { lfoGain.connect(o1.detune); lfoGain.connect(o2.detune); } catch (e) {}
+    var m1 = ctx.createGain(); m1.gain.value = 0.62;
+    var m2 = ctx.createGain(); m2.gain.value = 0.55;
+    o1.connect(m1); m1.connect(lp);
+    o2.connect(m2); m2.connect(lp);
+    lp.connect(g); g.connect(master);
+    o1.start(start); o2.start(start);
+    o1.stop(end + 0.16); o2.stop(end + 0.16);
+  });
+  lfo.start(t0); lfo.stop(t0 + 1.5);
+}
+/* 🔔 일반 알림음 — 부드러운 사인 벨 두 음 (약 0.8초) */
+function synthNormalChime(ctx){
+  var t0 = ctx.currentTime + 0.02;
+  var master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination);
+  var rev = makeReverb(ctx, 0.6, 3.2);
+  if (rev) { var wet = ctx.createGain(); wet.gain.value = 0.18; master.connect(rev); rev.connect(wet); wet.connect(ctx.destination); }
+  var tones = [ { f:1046.50, at:0.00, dur:0.50, v:0.22 }, { f:1567.98, at:0.14, dur:0.62, v:0.20 } ];
+  tones.forEach(function(n){
+    var start = t0 + n.at;
+    [[1, 1], [2, 0.10]].forEach(function(h){
+      var o = ctx.createOscillator(); o.type = 'sine';
+      o.frequency.setValueAtTime(n.f * h[0], start);
+      var g = ctx.createGain();
+      var vol = n.v * h[1];
+      g.gain.setValueAtTime(0.0001, start);
+      g.gain.exponentialRampToValueAtTime(vol, start + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, start + n.dur * (h[0] === 1 ? 1 : 0.6));
+      o.connect(g); g.connect(master);
+      o.start(start); o.stop(start + n.dur + 0.05);
     });
+  });
+}
+function playAlertSound(){
+  var ctx = ensureAudioCtx(); if (!ctx) return;
+  try {
+    if (currentSound() === 'normal') synthNormalChime(ctx);
+    else synthHornFanfare(ctx);
   } catch (e) {}
+}
+function setSound(v){
+  S.settings.sound = (v === 'normal') ? 'normal' : 'horn';
+  saveSettings(); renderAlarmTab();
+  playAlertSound();
 }
 function vibrate(p){ try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
 function showSystemNotification(title, body, tag, url){
@@ -1254,7 +1358,7 @@ function fireBossAlert(it, lead){
   if (it.memo) parts.push(it.memo);
   var body = '[' + catLabel(it.cat) + '] ' + parts.join(' · ');
   showSystemNotification(title, body, 'boss-' + itemKey(it) + '-' + lead, APP_URL);
-  chime('boss'); vibrate([200,100,200]);
+  playAlertSound(); vibrate([200,100,200]);
   toast('⏰ ' + it.name + ' ' + when, 'lord', 6000);
 }
 
@@ -1276,7 +1380,7 @@ function onOneSignalReady(os){
           var n = ev && ev.notification;
           var t = (n && n.title) || '우리가 개팀';
           var b = (n && n.body) || '';
-          chime('lord'); vibrate([300,120,300]);
+          playAlertSound(); vibrate([300,120,300]);
           toast('👑 ' + t + (b ? ' — ' + b : ''), 'lord', 7000);
         } catch (e) {}
       });
@@ -1508,6 +1612,8 @@ function bindEvents(){
     if (cchip) { toggleCat(cchip.getAttribute('data-cat')); return; }
     var gchip = t.closest('[data-group]');
     if (gchip) { toggleGroup(gchip.getAttribute('data-group')); return; }
+    var schip = t.closest('[data-sound]');
+    if (schip) { setSound(schip.getAttribute('data-sound')); return; }
     var preset = t.closest('.preset');
     if (preset) { $('lordMsg').value = preset.getAttribute('data-msg'); updateLordCount(); lordCancelSend(); return; }
     var seg = t.closest('#lordKindSeg .segbtn');
@@ -1529,8 +1635,12 @@ function bindEvents(){
     if (!pushGranted()) { toast('먼저 알림 권한을 허용해 주세요 🔔', 'bad'); requestPushPermission(); return; }
     if (isQuietAt(Date.now())) { toast('🌙 방해금지 시간이라 테스트 알림이 울리지 않아요'); return; }
     showSystemNotification('🔔 테스트 알림 — 우리가 개팀', '보스 젠 10분 전 알림은 이렇게 와요!', 'test-alarm', APP_URL);
-    chime('boss'); vibrate([200,100,200]);
+    playAlertSound(); vibrate([200,100,200]);
     toast('🔔 테스트 알림을 보냈어요!', 'good');
+  });
+  $('btnPreviewSound').addEventListener('click', function(){
+    unlockAudio();
+    playAlertSound();
   });
   /* 설치 탭 */
   $('btnInstall').addEventListener('click', function(){
