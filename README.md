@@ -12,7 +12,7 @@
 | --- | --- |
 | `index.html` | 모바일 PWA (오늘 / 주간 / 알림 설정 / 설치 + 👑 군주 호출 모달) |
 | `manifest.json` | PWA 매니페스트 (설치·아이콘·테마) |
-| `sw.js` | 서비스워커 캐시 `gaeteam-schedule-v1` |
+| `sw.js` | 서비스워커 캐시 `gaeteam-schedule-v2` |
 | `icon-192.png` · `icon-512.png` · `apple-touch-icon.png` · `og-image.png` | 로고 아이콘·카톡 미리보기 |
 
 ## 스케줄 수정 방법
