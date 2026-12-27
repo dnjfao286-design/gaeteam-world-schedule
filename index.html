@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우리가 개팀 월드 스케줄</title>
+<meta name="description" content="리니지M 월드 보스 스케줄 · 실시간 카운트다운 · 알림 · 👑 군주 호출 · 📢 공지사항">
+<meta name="theme-color" content="#0b0e15">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="개팀 스케줄">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="우리가 개팀">
+<meta property="og:title" content="우리가 개팀 월드 스케줄">
+<meta property="og:description" content="리니지M 월드 보스 스케줄 · 다음 보스 실시간 카운트다운 · ⏰ 보스 알림 · 👑 군주 호출 · 📢 공지사항">
+<meta property="og:image" content="https://dnjfao286-design.github.io/gaeteam-world-schedule/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://dnjfao286-design.github.io/gaeteam-world-schedule/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --bg:#06080d; --bg2:#0b0f18; --card:#111827; --card2:#161f31; --line:#243049; --line2:#31405c;
+  --ink:#e9eef8; --muted:#8e9bb1; --dim:#5f6b80;
+  --gold:#f6c453; --gold2:#ffe29a; --crimson:#ef4444; --crimson2:#fca5a5;
+  --magenta:#e879f9; --emerald:#34d399; --cyan:#22d3ee; --orange:#fb923c; --blue:#60a5fa;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0; padding:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;
+  font-size:15px; line-height:1.4; -webkit-font-smoothing:antialiased}
+body{ background:
+  radial-gradient(900px 420px at 50% -140px, rgba(239,68,68,.20), transparent 64%),
+  radial-gradient(700px 420px at 100% 0, rgba(246,196,83,.10), transparent 60%),
+  linear-gradient(180deg, #0a0d15 0%, #06080d 42%);
+  background-attachment:fixed; min-height:100dvh }
+button{font-family:inherit; cursor:pointer}
+.hidden{display:none !important}
+#app{max-width:520px; margin:0 auto; padding:0 12px calc(86px + var(--safe-b)); position:relative}
+
+/* ---------- header ---------- */
+.topbar{display:flex; align-items:center; gap:10px; padding:12px 2px 8px; position:sticky; top:0; z-index:30;
+  background:linear-gradient(180deg, rgba(7,9,15,.96) 70%, rgba(7,9,15,0)); backdrop-filter:blur(8px)}
+.brand{display:flex; align-items:center; gap:10px; min-width:0; flex:1}
+.logo{width:42px; height:42px; border-radius:12px; border:1.5px solid rgba(246,196,83,.55); box-shadow:0 0 14px rgba(239,68,68,.45); flex:none}
+.brand-txt{min-width:0}
+.brand h1{margin:0; font-size:17px; font-weight:900; letter-spacing:-.3px; white-space:nowrap; line-height:1.15}
+.brand h1 span{color:var(--gold); font-weight:900}
+.brand .sub{font-size:11px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px}
+.hdr-btns{display:flex; gap:6px; flex:none}
+.icbtn{width:38px; height:38px; border-radius:12px; border:1px solid var(--line); background:rgba(17,24,39,.85); color:var(--ink); font-size:17px; display:grid; place-items:center; padding:0}
+.icbtn:active{transform:scale(.94)}
+.crown{background:linear-gradient(160deg, #3b1d0a, #2a1206); border-color:rgba(246,196,83,.65); color:var(--gold2); box-shadow:0 0 12px rgba(246,196,83,.25)}
+.quiet-badge{display:none; font-size:10.5px; font-weight:800; color:#a5f3fc; background:rgba(34,211,238,.12); border:1px solid rgba(34,211,238,.45); padding:2px 7px; border-radius:99px; white-space:nowrap}
+.quiet-badge.on{display:inline-block}
+
+/* ---------- hero ---------- */
+.hero{position:relative; margin:2px 0 10px; padding:14px 16px 13px; border-radius:18px; overflow:hidden;
+  background:linear-gradient(150deg, rgba(36,22,14,.96), rgba(15,20,33,.96) 60%);
+  border:1px solid rgba(246,196,83,.38); box-shadow:0 6px 26px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,226,154,.15)}
+.hero:before{content:""; position:absolute; inset:0; background:radial-gradient(420px 150px at 88% -10%, rgba(239,68,68,.35), transparent 70%); pointer-events:none}
+.hero.live{border-color:rgba(239,68,68,.75); box-shadow:0 0 26px rgba(239,68,68,.30), inset 0 1px 0 rgba(255,180,180,.18)}
+.hero-top{display:flex; align-items:center; gap:8px; font-size:12px; font-weight:800; color:var(--gold); letter-spacing:.4px}
+.hero.live .hero-top .lbl{color:#fecaca}
+.hero-name{font-size:23px; font-weight:900; letter-spacing:-.4px; margin-top:3px; line-height:1.18; text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.hero-sub{font-size:12.5px; color:#c3ccdc; margin-top:2px}
+.hero-count{font-variant-numeric:tabular-nums; font-size:40px; font-weight:900; letter-spacing:1px; line-height:1.05; margin-top:6px; color:var(--gold2); text-shadow:0 0 22px rgba(246,196,83,.35)}
+.hero.live .hero-count{color:#ffb4b4; text-shadow:0 0 22px rgba(239,68,68,.55)}
+.hero-count small{font-size:13px; font-weight:700; color:var(--muted); letter-spacing:0; margin-left:6px}
+.hero-bar{height:5px; border-radius:99px; background:rgba(255,255,255,.09); margin-top:9px; overflow:hidden}
+.hero-bar i{display:block; height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg, #b45309, var(--gold), var(--gold2)); transition:width .5s linear}
+.hero.live .hero-bar i{background:linear-gradient(90deg, #991b1b, #ef4444, #fca5a5)}
+.hero-meta{display:flex; justify-content:space-between; gap:8px; margin-top:6px; font-size:11px; color:var(--muted)}
+.hero-dots{display:flex; gap:4px; align-items:center}
+.hero-dots i{width:6px; height:6px; border-radius:99px; background:rgba(255,255,255,.18)}
+.hero-dots i.on{background:var(--gold)}
+.hero.live .hero-dots i.on{background:#ef4444}
+
+/* ---------- chips ---------- */
+.cat{display:inline-flex; align-items:center; gap:3px; font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:99px; border:1px solid currentColor; white-space:nowrap}
+.cat-oman{color:var(--gold); background:rgba(246,196,83,.11)}
+.cat-sinnyeom{color:var(--magenta); background:rgba(232,121,249,.11)}
+.cat-mid{color:var(--emerald); background:rgba(52,211,153,.11)}
+.cat-eka{color:#f87171; background:rgba(239,68,68,.13)}
+.cat-island{color:var(--orange); background:rgba(251,146,60,.11)}
+.cat-rasta{color:var(--blue); background:rgba(96,165,250,.12)}
+.cat-siege{color:#facc15; background:rgba(250,204,21,.10)}
+.cat-hel{color:#fb7185; background:rgba(251,113,133,.13)}
+.cat-rest{color:var(--cyan); background:rgba(34,211,238,.11)}
+
+/* ---------- views ---------- */
+.view{padding-top:2px}
+.sec-title{display:flex; align-items:center; justify-content:space-between; font-size:12.5px; color:var(--muted); font-weight:800; letter-spacing:.2px; margin:12px 2px 7px}
+.day-head{display:flex; align-items:baseline; gap:8px; padding:2px 2px 4px}
+.day-head .d{font-size:20px; font-weight:900; letter-spacing:-.3px}
+.day-head .w{font-size:12.5px; color:var(--gold); font-weight:800}
+.day-head .s{font-size:12px; color:var(--muted); margin-left:auto; white-space:nowrap}
+
+/* ---------- notice banner ---------- */
+.notice-banner{position:relative; margin:2px 0 10px; padding:11px 12px 10px 14px; border-radius:14px;
+  background:linear-gradient(135deg, rgba(120,53,15,.55), rgba(30,27,52,.92));
+  border:1px solid rgba(251,191,36,.55); box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.notice-banner:before{content:""; position:absolute; left:0; top:8px; bottom:8px; width:4px; border-radius:99px; background:linear-gradient(180deg, var(--gold2), var(--gold))}
+.nb-top{display:flex; align-items:center; gap:6px; font-size:12px; font-weight:900; color:var(--gold2); letter-spacing:.3px}
+.nb-at{margin-left:auto; font-size:10.5px; font-weight:700; color:var(--muted)}
+.nb-text{margin-top:4px; font-size:14.5px; font-weight:700; line-height:1.42; white-space:pre-wrap; word-break:break-word}
+
+/* ---------- permission banner ---------- */
+.perm-banner{display:flex; align-items:center; gap:10px; width:100%; text-align:left; margin:0 0 10px; padding:11px 13px; border-radius:14px;
+  background:rgba(246,196,83,.10); border:1px dashed rgba(246,196,83,.55); color:var(--ink); font-size:13px; font-weight:700}
+.perm-banner .pb-ic{font-size:19px}
+.perm-banner b{color:var(--gold2)}
+.perm-banner .pb-go{margin-left:auto; font-size:12px; font-weight:900; color:#1a1205; background:var(--gold); padding:7px 11px; border-radius:10px; white-space:nowrap}
+
+/* ---------- event cards ---------- */
+.ev-list{display:flex; flex-direction:column; gap:8px}
+.ev{display:flex; gap:10px; padding:11px 11px 11px 10px; border-radius:15px; border:1px solid var(--line);
+  background:linear-gradient(180deg, rgba(22,31,49,.92), rgba(15,21,34,.92)); position:relative; overflow:hidden}
+.ev:before{content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:transparent}
+.ev.c-oman:before{background:var(--gold)} .ev.c-sinnyeom:before{background:var(--magenta)}
+.ev.c-mid:before{background:var(--emerald)} .ev.c-eka:before{background:var(--crimson)}
+.ev.c-island:before{background:var(--orange)} .ev.c-rasta:before{background:var(--blue)}
+.ev.c-siege:before{background:#facc15} .ev.c-hel:before{background:#fb7185} .ev.c-rest:before{background:var(--cyan)}
+.ev.upcoming{border-color:var(--line2)}
+.ev.next{border-color:rgba(246,196,83,.65); box-shadow:0 0 0 1px rgba(246,196,83,.18), 0 6px 20px rgba(246,196,83,.08)}
+.ev.live{border-color:rgba(239,68,68,.8); box-shadow:0 0 22px rgba(239,68,68,.22)}
+.ev.past{opacity:.42}
+.ev.past .ev-name{text-decoration:line-through; text-decoration-color:rgba(255,255,255,.28)}
+.ev-time{flex:none; width:56px; text-align:center; padding-top:1px}
+.ev-time .t{font-size:19px; font-weight:900; font-variant-numeric:tabular-nums; letter-spacing:-.3px; line-height:1.1; color:var(--gold2)}
+.ev-time .e{display:block; font-size:10.5px; color:var(--muted); font-variant-numeric:tabular-nums; margin-top:2px}
+.ev.live .ev-time .t{color:#fca5a5}
+.ev.past .ev-time .t{color:var(--ink)}
+.ev-time .no{font-size:10px; color:var(--dim); display:block; margin-top:2px}
+.ev-main{flex:1; min-width:0}
+.ev-row1{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.ev-name{font-size:15.5px; font-weight:900; letter-spacing:-.2px; line-height:1.25}
+.ev-loc{font-size:12.5px; color:#cfd7e5; margin-top:3px; font-weight:600}
+.ev-memo{font-size:12px; color:var(--muted); margin-top:2px}
+.ev-note{font-size:11px; color:#e0b45d; margin-top:3px; opacity:.95}
+.ev-note:before{content:"※ "}
+.ev-side{flex:none; display:flex; flex-direction:column; align-items:flex-end; justify-content:space-between; gap:6px; min-width:48px}
+.ev-cd{font-size:11px; font-weight:900; font-variant-numeric:tabular-nums; color:var(--gold2); white-space:nowrap; padding:2px 6px; border-radius:8px; background:rgba(246,196,83,.10)}
+.ev-cd.live{color:#fecaca; background:rgba(239,68,68,.16)}
+.ev-cd.past{color:var(--dim); background:rgba(255,255,255,.05); font-weight:700}
+.bell{width:32px; height:32px; border-radius:10px; border:1px solid var(--line); background:rgba(255,255,255,.04); font-size:15px; display:grid; place-items:center; padding:0; line-height:1}
+.bell.on{border-color:rgba(246,196,83,.55); background:rgba(246,196,83,.12)}
+.bell.off{filter:grayscale(1); opacity:.55}
+.ev-empty{padding:22px 12px; text-align:center; color:var(--muted); font-size:13px; border:1px dashed var(--line); border-radius:14px}
+
+/* ---------- week chips ---------- */
+.dchips{display:grid; grid-template-columns:repeat(7, 1fr); gap:5px; margin:4px 0 10px; position:sticky; top:58px; z-index:20; padding:6px 0; background:linear-gradient(180deg, rgba(6,8,13,.97) 75%, rgba(6,8,13,0))}
+.dchip{position:relative; padding:8px 0 7px; border-radius:12px; border:1px solid var(--line); background:rgba(17,24,39,.9); color:var(--muted); font-size:14px; font-weight:900; text-align:center}
+.dchip small{display:block; font-size:9.5px; font-weight:700; color:var(--dim); margin-top:1px}
+.dchip.on{background:linear-gradient(160deg, #4a2d09, #2a1a06); border-color:rgba(246,196,83,.75); color:var(--gold2); box-shadow:0 0 14px rgba(246,196,83,.18)}
+.dchip.on small{color:var(--gold)}
+.dchip .tdot{position:absolute; top:4px; right:5px; width:5px; height:5px; border-radius:99px; background:var(--crimson)}
+
+/* ---------- settings cards ---------- */
+.card{background:linear-gradient(180deg, rgba(22,31,49,.9), rgba(14,20,32,.92)); border:1px solid var(--line); border-radius:16px; padding:13px 13px 12px; margin-bottom:10px}
+.card-h{display:flex; align-items:center; gap:7px; font-size:14.5px; font-weight:900; letter-spacing:-.2px; margin-bottom:4px}
+.card-h .r{margin-left:auto}
+.card-p{font-size:12px; color:var(--muted); margin:3px 0 9px; line-height:1.45}
+.chips{display:flex; flex-wrap:wrap; gap:6px}
+.chip{padding:8px 12px; border-radius:11px; border:1px solid var(--line2); background:rgba(255,255,255,.035); color:var(--muted); font-size:13px; font-weight:800; line-height:1.1}
+.chip.on{background:rgba(246,196,83,.16); border-color:rgba(246,196,83,.7); color:var(--gold2); box-shadow:0 0 12px rgba(246,196,83,.12)}
+.chip.sm{padding:6px 9px; font-size:12px; border-radius:9px}
+.chip:active{transform:scale(.96)}
+.switch{position:relative; width:46px; height:27px; flex:none; margin-left:auto}
+.switch input{position:absolute; opacity:0; inset:0; width:100%; height:100%; margin:0; cursor:pointer}
+.switch i{position:absolute; inset:0; border-radius:99px; background:#2a3347; border:1px solid var(--line2); transition:.18s}
+.switch i:after{content:""; position:absolute; width:21px; height:21px; border-radius:99px; background:#94a3b8; top:2px; left:2px; transition:.18s}
+.switch input:checked + i{background:rgba(246,196,83,.30); border-color:rgba(246,196,83,.75)}
+.switch input:checked + i:after{left:21px; background:var(--gold2)}
+.trow{display:flex; align-items:center; gap:10px; padding:7px 0}
+.trow + .trow{border-top:1px dashed rgba(255,255,255,.07)}
+.trow .tl{font-size:13.5px; font-weight:800}
+.trow .ts{font-size:11.5px; color:var(--muted); margin-top:1px}
+.time-in{display:flex; align-items:center; gap:8px; margin-top:8px}
+.time-in input[type=time]{flex:1; background:#0c1322; color:var(--ink); border:1px solid var(--line2); border-radius:11px; padding:9px 8px; font-size:16px; font-weight:800; font-family:inherit; text-align:center; color-scheme:dark}
+.time-in .tilde{color:var(--muted); font-weight:900}
+.chk{display:flex; align-items:center; gap:8px; font-size:12.5px; color:#cdd6e5; margin-top:9px; font-weight:700}
+.chk input{width:18px; height:18px; accent-color:var(--gold); margin:0}
+.acc{margin-top:8px}
+.acc summary{cursor:pointer; font-size:12.5px; font-weight:800; color:var(--gold2); padding:6px 0; list-style:none}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary:before{content:"▸ "; color:var(--gold)}
+.acc[open] summary:before{content:"▾ "}
+.item-grid{display:flex; flex-wrap:wrap; gap:5px; margin-top:4px}
+
+/* ---------- buttons ---------- */
+.btn-gold{display:block; width:100%; border:0; border-radius:13px; padding:13px 14px; font-size:15px; font-weight:900; letter-spacing:-.1px;
+  background:linear-gradient(180deg, #ffd978, #e7a82f); color:#231503; box-shadow:0 6px 18px rgba(246,196,83,.25)}
+.btn-gold:active{transform:scale(.985)}
+.btn-gold.big{padding:16px; font-size:16.5px}
+.btn-crimson{display:block; width:100%; border:0; border-radius:13px; padding:13px 14px; font-size:15px; font-weight:900;
+  background:linear-gradient(180deg, #ef4444, #b91c1c); color:#fff; box-shadow:0 6px 18px rgba(239,68,68,.28)}
+.btn-crimson.big{padding:16px; font-size:16.5px}
+.btn-crimson:active{transform:scale(.985)}
+.btn-ghost{display:block; width:100%; border:1px solid var(--line2); border-radius:12px; padding:11px 12px; background:rgba(255,255,255,.04); color:var(--ink); font-size:14px; font-weight:800}
+.btn-line{display:flex; align-items:center; justify-content:center; gap:6px; width:100%; border:1px solid var(--line2); border-radius:12px; padding:11px 12px; background:rgba(255,255,255,.04); color:var(--ink); font-size:13.5px; font-weight:800; text-decoration:none}
+.linkbtn{border:0; background:none; color:var(--gold); font-size:12px; font-weight:800; padding:4px 2px; text-decoration:underline; text-underline-offset:2px}
+.btn-row{display:flex; gap:8px; margin-top:8px}
+.btn-row > *{flex:1}
+
+/* ---------- install ---------- */
+.steps{margin:8px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:7px}
+.steps li{display:flex; gap:9px; font-size:12.8px; line-height:1.45; color:#d3dbe8}
+.steps .n{flex:none; width:20px; height:20px; border-radius:99px; background:rgba(246,196,83,.18); border:1px solid rgba(246,196,83,.6); color:var(--gold2); font-size:11px; font-weight:900; display:grid; place-items:center; margin-top:1px}
+.os-tabs{display:flex; gap:6px; margin:6px 0 8px}
+.os-tab{flex:1; padding:8px 4px; border-radius:10px; border:1px solid var(--line2); background:rgba(255,255,255,.035); color:var(--muted); font-size:12.5px; font-weight:800}
+.os-tab.on{background:rgba(246,196,83,.16); border-color:rgba(246,196,83,.7); color:var(--gold2)}
+.kakao-warn{display:none; margin:0 0 10px; padding:11px 12px; border-radius:13px; background:rgba(250,204,21,.12); border:1px solid rgba(250,204,21,.55); font-size:12.5px; font-weight:700; line-height:1.5}
+.kakao-warn.on{display:block}
+.standalone-ok{display:none; align-items:center; gap:8px; padding:10px 12px; border-radius:12px; background:rgba(52,211,153,.10); border:1px solid rgba(52,211,153,.5); color:#a7f3d0; font-size:13px; font-weight:800; margin-bottom:8px}
+.standalone-ok.on{display:flex}
+.meta-list{display:flex; flex-direction:column; gap:6px; font-size:12px; color:var(--muted)}
+.meta-list div{display:flex; justify-content:space-between; gap:10px}
+.meta-list b{color:#cbd5e1; font-weight:700}
+
+/* ---------- bottom nav ---------- */
+.tabbar{position:fixed; left:0; right:0; bottom:0; z-index:40; display:flex; justify-content:center; pointer-events:none}
+.tabbar-in{pointer-events:auto; width:min(520px, 100%); display:grid; grid-template-columns:repeat(4, 1fr); gap:4px; padding:7px 10px calc(8px + var(--safe-b));
+  background:linear-gradient(180deg, rgba(10,13,21,.86), rgba(8,10,16,.98)); backdrop-filter:blur(14px); border-top:1px solid var(--line)}
+.tab{border:0; background:none; color:var(--muted); display:flex; flex-direction:column; align-items:center; gap:2px; padding:4px 0 2px; font-size:11px; font-weight:800; border-radius:11px}
+.tab .ti{font-size:19px; line-height:1.15; filter:grayscale(.35); opacity:.8}
+.tab.on{color:var(--gold2)}
+.tab.on .ti{filter:none; opacity:1; transform:translateY(-1px)}
+.tab.on:after{content:""; width:16px; height:3px; border-radius:99px; background:var(--gold); margin-top:1px}
+
+/* ---------- modals ---------- */
+.modal{position:fixed; inset:0; z-index:60; display:flex; align-items:flex-end; justify-content:center; background:rgba(3,5,9,.72); backdrop-filter:blur(4px); padding:0}
+.sheet{width:min(520px, 100%); max-height:90dvh; overflow-y:auto; background:linear-gradient(180deg, #141c2d, #0b101b); border:1px solid var(--line2); border-bottom:0;
+  border-radius:20px 20px 0 0; padding:14px 14px calc(18px + var(--safe-b)); animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(26px); opacity:.4} to{transform:translateY(0); opacity:1}}
+.sheet-head{display:flex; align-items:center; gap:8px; margin-bottom:8px}
+.sheet-title{font-size:17px; font-weight:900; letter-spacing:-.3px}
+.xbtn{margin-left:auto; width:34px; height:34px; border-radius:10px; border:1px solid var(--line2); background:rgba(255,255,255,.05); color:var(--ink); font-size:14px}
+.hint{font-size:12px; color:var(--muted); line-height:1.5}
+.err{font-size:12.5px; color:#fca5a5; font-weight:700; margin-top:6px; min-height:16px}
+.inp{width:100%; background:#0b1220; border:1.5px solid var(--line2); border-radius:13px; color:var(--ink); padding:12px 12px; font-size:16px; font-weight:700; font-family:inherit; margin-top:8px}
+.inp:focus{outline:none; border-color:rgba(246,196,83,.75)}
+textarea.inp{resize:vertical; min-height:74px; font-size:15.5px; line-height:1.45}
+.seg{display:grid; grid-template-columns:1fr 1fr; gap:6px; background:rgba(255,255,255,.04); border:1px solid var(--line); padding:4px; border-radius:13px; margin:6px 0 10px}
+.segbtn{border:0; background:none; color:var(--muted); font-size:14px; font-weight:900; padding:9px 6px; border-radius:10px}
+.segbtn.on{background:linear-gradient(180deg, #3a1d10, #2a130a); color:var(--gold2); box-shadow:inset 0 0 0 1px rgba(246,196,83,.5)}
+.segbtn[data-kind=notice].on{background:linear-gradient(180deg, #1e2a4a, #14203a); color:#bfdbfe; box-shadow:inset 0 0 0 1px rgba(96,165,250,.55)}
+.presets{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px}
+.confirm{margin-top:10px; padding:11px 12px; border-radius:13px; border:1px solid rgba(239,68,68,.6); background:rgba(239,68,68,.10)}
+.confirm-txt{font-size:13px; font-weight:700; line-height:1.5; white-space:pre-wrap; word-break:break-word}
+.confirm-btns{display:flex; gap:8px; margin-top:9px}
+.confirm-btns > *{flex:1}
+.row-between{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.notice-admin{margin-top:12px; padding:10px 11px; border-radius:12px; border:1px solid var(--line); background:rgba(255,255,255,.03)}
+.recent{margin-top:12px}
+.recent > b{font-size:12.5px; color:var(--gold2)}
+.recent ul{list-style:none; margin:6px 0 0; padding:0; display:flex; flex-direction:column; gap:5px}
+.recent li{font-size:11.5px; color:var(--muted); line-height:1.4; border-bottom:1px dashed rgba(255,255,255,.07); padding-bottom:5px}
+.recent li b{color:#d6deea; font-weight:700}
+.recent li .ok{color:#86efac} .recent li .fail{color:#fca5a5}
+
+/* ---------- first-run permission modal ---------- */
+#permModal{align-items:center; padding:18px; z-index:70}
+.perm-card{width:min(420px, 100%); text-align:center; padding:24px 20px 18px; border-radius:22px;
+  background:linear-gradient(170deg, #221610, #0e1422 55%, #0b101b); border:1px solid rgba(246,196,83,.55);
+  box-shadow:0 0 60px rgba(239,68,68,.25), 0 20px 60px rgba(0,0,0,.6); animation:up .25s ease-out}
+.perm-logo{width:84px; height:84px; border-radius:22px; border:2px solid rgba(246,196,83,.7); box-shadow:0 0 26px rgba(239,68,68,.55)}
+.perm-title{font-size:19px; font-weight:900; margin:12px 0 6px; letter-spacing:-.3px; color:var(--gold2)}
+.perm-txt{font-size:13.5px; color:#cbd5e1; line-height:1.58; margin:0 0 16px; font-weight:600}
+.perm-txt b{color:var(--gold2)}
+#permAllow{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 6px 18px rgba(246,196,83,.25)} 50%{box-shadow:0 6px 30px rgba(246,196,83,.65)}}
+.perm-card .linkbtn{margin-top:10px}
+
+/* ---------- toast ---------- */
+#toastWrap{position:fixed; left:0; right:0; top:64px; z-index:90; display:flex; flex-direction:column; align-items:center; gap:6px; pointer-events:none; padding:0 14px}
+.toast{max-width:480px; padding:10px 15px; border-radius:13px; background:rgba(17,24,39,.96); border:1px solid rgba(246,196,83,.6); color:var(--ink); font-size:13px; font-weight:800; box-shadow:0 10px 30px rgba(0,0,0,.5); animation:toastIn .2s ease-out}
+.toast.good{border-color:rgba(52,211,153,.7)} .toast.bad{border-color:rgba(239,68,68,.8)} .toast.lord{border-color:rgba(246,196,83,.9); background:linear-gradient(180deg, #3b2410, #1a1207)}
+@keyframes toastIn{from{transform:translateY(-8px); opacity:0} to{transform:translateY(0); opacity:1}}
+@media (min-width:560px){ .tabbar-in{border-radius:18px 18px 0 0; border:1px solid var(--line)} }
+</style>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(function (OneSignal) {
+    try {
+      OneSignal.init({
+        appId: 'dbaf1f37-27d4-4ed2-9366-93d201be9c8b',
+        serviceWorkerParam: { scope: '/team-attack-rider/push/onesignal/' },
+        serviceWorkerPath: '/team-attack-rider/push/onesignal/OneSignalSDKWorker.js'
+      }).then(function () { window.__OS = OneSignal; try { onOneSignalReady(OneSignal); } catch (e) {} })
+        .catch(function () {});
+    } catch (e) {}
+  });
+</script>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <img class="logo" src="icon-192.png" alt="우리가 개팀 로고">
+      <div class="brand-txt">
+        <h1>우리가 개팀 <span>월드 스케줄</span></h1>
+        <div class="sub"><span id="quietBadge" class="quiet-badge">🌙 방해금지 중</span> <span id="syncState">시트 불러오는 중…</span></div>
+      </div>
+    </div>
+    <div class="hdr-btns">
+      <button id="btnLord" class="icbtn crown" type="button" aria-label="군주 호출">👑</button>
+      <button id="btnRefresh" class="icbtn" type="button" aria-label="새로고침">↻</button>
+    </div>
+  </header>
+
+  <section class="hero" id="hero">
+    <div class="hero-top"><span class="lbl" id="heroLbl">다음 보스</span><span class="cat cat-oman" id="heroCat"></span></div>
+    <div class="hero-name" id="heroName">불러오는 중…</div>
+    <div class="hero-sub" id="heroSub"></div>
+    <div class="hero-count" id="heroCount">--:--:--</div>
+    <div class="hero-bar"><i id="heroBar"></i></div>
+    <div class="hero-meta"><span id="heroDay"></span><span id="heroMeta"></span></div>
+  </section>
+
+  <main>
+    <!-- ===== 오늘 ===== -->
+    <section id="viewToday" class="view">
+      <div id="noticeBox"></div>
+      <div id="permBannerBox"></div>
+      <div class="day-head">
+        <span class="d" id="todayDate">—</span><span class="w" id="todayDow"></span>
+        <span class="s" id="todaySum"></span>
+      </div>
+      <div class="ev-list" id="todayList"></div>
+      <div class="sec-title"><span>☀️ 오늘 일정 안내</span><span id="todayTip"></span></div>
+      <div class="card" style="margin-top:0">
+        <div class="card-p" style="margin:0" id="todayInfo">보스 시작 시간은 시트의 <b>스케줄</b> 탭에서 바꿀 수 있어요. 바뀐 시간은 저장 후 1분 안에 이 앱에 반영됩니다.</div>
+      </div>
+    </section>
+
+    <!-- ===== 주간 ===== -->
+    <section id="viewWeek" class="view hidden">
+      <div class="dchips" id="dayChips"></div>
+      <div class="day-head"><span class="d" id="weekTitle">—</span><span class="w" id="weekSub"></span><span class="s" id="weekSum"></span></div>
+      <div class="ev-list" id="weekList"></div>
+    </section>
+
+    <!-- ===== 알림 설정 ===== -->
+    <section id="viewAlarm" class="view hidden">
+      <div class="card">
+        <div class="card-h">🔔 푸시 알림 <span class="cat cat-mid r" id="pushStateChip">확인 중</span></div>
+        <div class="card-p" id="pushStateText">알림 권한 상태를 확인하고 있어요…</div>
+        <button type="button" class="btn-gold" id="btnAllowPerm">🔔 알림 권한 허용하기</button>
+        <div class="trow" style="margin-top:8px">
+          <div><div class="tl">👑 군주 호출 · 📢 공지 푸시 받기</div><div class="ts">알림을 허용하면 자동으로 켜져요</div></div>
+          <label class="switch"><input type="checkbox" id="swPush"><i></i></label>
+        </div>
+        <div class="card-p" style="margin:6px 0 0">앱을 완전히 닫아 둬도 <b>군주 호출·공지사항</b>은 휴대폰 알림으로 도착해요. (알림 허용 + 설치 필요)</div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">⏰ 보스 알림 시점 <span class="r hint" id="leadSum"></span></div>
+        <div class="card-p">보스 시작 시각을 기준으로, 고른 시점마다 알려줘요. 여러 개 선택 가능!</div>
+        <div class="chips" id="leadChips"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">🌙 알람 금지 시간(방해금지)
+          <label class="switch"><input type="checkbox" id="swQuiet"><i></i></label>
+        </div>
+        <div class="card-p">일하는 시간처럼 알림이 뜨면 안 될 때! 이 시간에는 보스 알림·소리·토스트가 울리지 않아요. (자정 넘김도 OK: 예 23:00 ~ 08:00)</div>
+        <div class="time-in">
+          <input type="time" id="quietStart" value="09:00">
+          <span class="tilde">~</span>
+          <input type="time" id="quietEnd" value="18:00">
+        </div>
+        <label class="chk"><input type="checkbox" id="ckQuietLord"> 군주 긴급 호출은 방해금지 때도 받기</label>
+        <div class="card-p" style="margin:8px 0 0">방해금지 중에는 푸시 수신 태그도 잠시 꺼 둬요. 앱을 닫아 두면 휴대폰의 방해금지 모드를 함께 쓰는 게 가장 확실해요.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">🗂 알림 받을 스케줄 선택 <span class="r hint" id="selSum"></span></div>
+        <div class="card-p">받고 싶은 스케줄만 콕 집어서 켜세요! 카테고리를 누르면 그 카테고리 전체가 켜지고/꺼져요. (🔔 = 켜짐)</div>
+        <div class="btn-row">
+          <button type="button" class="btn-line" id="btnSelectAll">✅ 전체 선택</button>
+          <button type="button" class="btn-line" id="btnSelectNone">⬜ 전체 해제</button>
+        </div>
+        <div class="chips" id="catChips" style="margin-top:10px"></div>
+        <div id="selGroups"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">🧪 테스트 · 안내</div>
+        <button type="button" class="btn-line" id="btnTestAlarm">🔔 테스트 알림 보내기</button>
+        <div class="card-p" style="margin:10px 0 0">
+          • 앱(브라우저)이 <b>열려 있을 때</b> 보스 알림이 정확히 울려요.<br>
+          • 앱을 완전히 닫으면 예약 알림은 브라우저 제한으로 울리지 않아요. 대신 <b>👑 군주 호출·📢 공지</b>는 휴대폰 푸시로 도착해요.<br>
+          • 🌙 방해금지 시간에는 보스 알림·소리·토스트가 울리지 않아요.
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 설치 ===== -->
+    <section id="viewInstall" class="view hidden">
+      <div class="kakao-warn" id="kakaoWarn">💬 카카오톡 안에서 열렸어요! 설치하려면 <b>오른쪽 위 ⋮(또는 아래 ⋯)</b> → <b>다른 브라우저로 열기(크롬/사파리)</b>를 눌러주세요. 카톡 안에서는 앱 설치·알림이 안 돼요.</div>
+      <div class="standalone-ok" id="standaloneOk">✅ 이미 홈 화면 앱으로 설치돼서 열려 있어요!</div>
+      <div class="card">
+        <div class="card-h">📲 홈 화면에 앱으로 설치하기</div>
+        <div class="card-p" id="installLead">아래 방법으로 설치하면 앱처럼 전체 화면으로 켜지고, 아이콘을 누르면 바로 열려요.</div>
+        <button type="button" class="btn-gold hidden" id="btnInstall">📲 지금 앱 설치하기</button>
+        <div class="os-tabs" id="osTabs">
+          <button type="button" class="os-tab on" data-os="android">🤖 안드로이드</button>
+          <button type="button" class="os-tab" data-os="ios">🍎 아이폰</button>
+        </div>
+        <ul class="steps" id="installSteps">
+          <li><span class="n">1</span><span><b>크롬(Chrome)</b>으로 이 페이지를 열어요. (카카오톡 안이라면 ⋮ → 다른 브라우저로 열기)</span></li>
+          <li><span class="n">2</span><span>오른쪽 위 <b>⋮</b> 메뉴 → <b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 누르세요.</span></li>
+          <li><span class="n">3</span><span>홈 화면에 생긴 <b>우리가 개팀</b> 아이콘을 눌러 열면 끝!</span></li>
+          <li><span class="n">4</span><span>처음 열면 <b>알림 허용</b>을 꼭 눌러주세요. (보스 알림 + 군주 호출 푸시)</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-h">📋 링크 · 공유</div>
+        <div class="card-p">친구에게 이 링크를 보내면 바로 열려요.</div>
+        <div class="btn-row">
+          <button type="button" class="btn-line" id="btnCopyLink">🔗 링크 복사</button>
+          <button type="button" class="btn-line" id="linkShare">💬 공유하기</button>
+        </div>
+        <div class="card-p" style="margin:10px 0 0; word-break:break-all" id="appUrlText"></div>
+      </div>
+      <div class="card">
+        <div class="card-h">🗂 앱 정보 · 스케줄 시트</div>
+        <div class="card-p">시간이 바뀌면 <b>스케줄 시트</b>만 고치면 돼요. 저장 후 1분 안에 모두의 앱에 반영돼요.</div>
+        <a class="btn-line" id="linkSheet" href="#" target="_blank" rel="noopener">📊 스케줄 시트 열기</a>
+        <div class="btn-row">
+          <button type="button" class="btn-line" id="btnRefresh2">↻ 지금 새로고침</button>
+        </div>
+        <div class="meta-list" style="margin-top:10px">
+          <div><span>앱 버전</span><b>v1.0</b></div>
+          <div><span>스케줄 동기화</span><b id="syncMeta">—</b></div>
+          <div><span>알림 권한</span><b id="permMeta">—</b></div>
+          <div><span>군주 호출 푸시</span><b id="pushMeta">—</b></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav class="tabbar"><div class="tabbar-in">
+  <button type="button" class="tab on" data-tab="today"><span class="ti">🕒</span>오늘</button>
+  <button type="button" class="tab" data-tab="week"><span class="ti">📅</span>주간</button>
+  <button type="button" class="tab" data-tab="alarm"><span class="ti">🔔</span>알림 설정</button>
+  <button type="button" class="tab" data-tab="install"><span class="ti">📲</span>설치</button>
+</div></nav>
+
+<!-- ===== 👑 군주 호출 모달 ===== -->
+<div id="lordModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="군주 호출">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div class="sheet-title" id="lordTitle">👑 군주 호출</div>
+      <button type="button" class="xbtn" id="lordClose" aria-label="닫기">✕</button>
+    </div>
+
+    <div id="lordPinView">
+      <p class="hint" style="margin-top:2px">군주 PIN을 입력하면 <b>긴급 호출</b>과 <b>📢 공지사항</b>을 팀원 전원에게 보낼 수 있어요.</p>
+      <input class="inp" id="lordPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="군주 PIN" autocomplete="off" style="letter-spacing:4px">
+      <label class="chk"><input type="checkbox" id="lordRemember" checked> 이 기기에 PIN 기억하기</label>
+      <div class="err" id="lordPinErr"></div>
+      <button type="button" class="btn-gold" id="lordPinGo" style="margin-top:6px">입장</button>
+    </div>
+
+    <div id="lordCompose" class="hidden">
+      <div class="seg" id="lordKindSeg">
+        <button type="button" class="segbtn on" data-kind="call">📣 긴급 호출</button>
+        <button type="button" class="segbtn" data-kind="notice">📢 공지사항</button>
+      </div>
+      <div class="presets" id="lordPresets"></div>
+      <textarea class="inp" id="lordMsg" maxlength="120" rows="3" placeholder="메시지를 입력하세요 (최대 120자)"></textarea>
+      <div class="row-between" style="margin-top:5px">
+        <span class="hint" id="lordCount">0 / 120</span>
+        <button type="button" class="linkbtn" id="lordLogout">PIN 잊기(잠금)</button>
+      </div>
+      <div class="confirm hidden" id="lordConfirm">
+        <div class="confirm-txt" id="lordConfirmTxt"></div>
+        <div class="confirm-btns">
+          <button type="button" class="btn-ghost" id="lordCancel">취소</button>
+          <button type="button" class="btn-crimson" id="lordSend">보내기 ✓</button>
+        </div>
+      </div>
+      <button type="button" class="btn-crimson big" id="lordAsk" style="margin-top:6px">📣 전원 호출 보내기</button>
+      <div class="err" id="lordResult"></div>
+
+      <div class="notice-admin">
+        <div class="row-between"><b style="font-size:13px">📢 현재 공지사항</b><button type="button" class="linkbtn" id="lordClearNotice">공지 내리기</button></div>
+        <div class="hint" id="lordNoticeNow" style="margin-top:4px">불러오는 중…</div>
+      </div>
+
+      <div class="recent">
+        <b>최근 발송 기록</b>
+        <ul id="lordHistory"><li>불러오는 중…</li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 첫 실행 알림 권한 모달 ===== -->
+<div id="permModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="알림 허용">
+  <div class="perm-card">
+    <img class="perm-logo" src="icon-192.png" alt="우리가 개팀">
+    <div class="perm-title">🔔 보스 · 군주 호출 알림 켜기</div>
+    <p class="perm-txt">한 번만 허용하면<br>• 보스 젠 <b>10분·5분 전</b> 알림<br>• 👑 <b>군주 호출</b> · 📢 공지 푸시<br>를 바로 받을 수 있어요!</p>
+    <button type="button" class="btn-gold big" id="permAllow">지금 알림 허용하기</button>
+    <button type="button" class="linkbtn" id="permLater">나중에 할게요</button>
+  </div>
+</div>
+
+<div id="toastWrap"></div>
+
+<script>
+/* =====================================================================
+   우리가 개팀 월드 스케줄 — 앱 스크립트
+   ===================================================================== */
+var API_URL = 'https://script.google.com/macros/s/AKfycbws6UYuxrz1NTgoRDaLAR_iTABTWZY_mvgUFzaOIgsyLoj95Z_v3GE92YACrlWVDiU8/exec';
+var SHEET_URL = 'https://docs.google.com/spreadsheets/d/1cLm55gRa8Zz4QfQAA-v_106GwFTPilaZyLpllS0a580/edit';
+var APP_URL = 'https://dnjfao286-design.github.io/gaeteam-world-schedule/';
+var DAYS = ['월','화','수','목','금','토','일'];
+var LEAD_OPTS = [0, 5, 10, 15, 30];
+var CAT_ORDER = ['오만','신념','중간월드','이벤트','잊혀진 섬','라스타바드','공성전','헬레이드','휴식'];
+var CAT_META = {
+  '오만': {cls:'oman', emoji:'⚔️', label:'오만'},
+  '신념': {cls:'sinnyeom', emoji:'🔮', label:'신념'},
+  '중간월드': {cls:'mid', emoji:'🗺️', label:'중간월드'},
+  '이벤트': {cls:'eka', emoji:'🏃', label:'에카달리기'},
+  '잊혀진 섬': {cls:'island', emoji:'🏝️', label:'잊혀진 섬'},
+  '라스타바드': {cls:'rasta', emoji:'🩸', label:'라스타바드'},
+  '공성전': {cls:'siege', emoji:'🏰', label:'공성전'},
+  '헬레이드': {cls:'hel', emoji:'🔥', label:'헬레이드'},
+  '휴식': {cls:'rest', emoji:'🛌', label:'휴식'}
+};
+var PRESETS = ['지금 바로 집합!', '중간월드 출발!', '잊혀진 섬 집합!', '공성 지원!', '에카 달리기 시작!'];
+
+function $(id){ return document.getElementById(id); }
+function pad2(n){ return (n<10?'0':'')+n; }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+function catCls(cat){ return (CAT_META[cat]||{}).cls || 'oman'; }
+function catLabel(cat){ return (CAT_META[cat]||{}).label || cat || '기타'; }
+function itemKey(it){ return it.day + '|' + it.name; }
+
+/* ---------- 기본 내장 스케줄(시트를 못 불러올 때 대체용) ---------- */
+function buildDefaultItems(){
+  var common = [
+    ['오만','오만 1부','오만 1층 & 6층','12:25','12:35','보스 젠 12:25 ~ 12:35',''],
+    ['오만','오만 2부','오만 2층 & 7층','19:25','19:35','보스 젠 19:25 ~ 19:35',''],
+    ['오만','오만 3부','오만 3층 & 8층','19:55','20:05','보스 젠 19:55 ~ 20:05',''],
+    ['오만','오만 4부','오만 4층 & 9층','20:25','20:35','보스 젠 20:25 ~ 20:35','']
+  ];
+  var mid = {
+    '월':['중간월드','중간월드 [테베]','테베','22:00','','보스 젠 22:00',''],
+    '화':['중간월드','중간월드 [티칼]','티칼','22:00','','보스 젠 22:00',''],
+    '수':['중간월드','중간월드 [아틀란티스]','아틀란티스','21:50','22:00','중간보스 21:50 / 보스 젠 22:00',''],
+    '목':['휴식','★ 쉬는 시간 ★','','','','쉬는 시간',''],
+    '금':['이벤트','에카달리기','','21:00','21:50','21:00 ~ / 보스 젠 21:50 ~ 5분 간격','']
+  };
+  var tail = [
+    ['오만','오만 5부','오만 5층 & 10층','22:25','23:35','보스 젠 22:25 ~ 23:35','원본 표기 22:25~23:35 — 22:35 여부 확인'],
+    ['신념','신념 1층 & 2층','신념의 탑 1층 & 2층','22:55','23:05','보스 젠 22:55 ~ 23:05',''],
+    ['신념','신념 3층 & 4층','신념의 탑 3층 & 4층','23:25','23:35','보스 젠 23:25 ~ 23:35','']
+  ];
+  var sat = [
+    ['잊혀진 섬','하피 퀸','남쪽','16:00','','보스 젠 16:00',''],
+    ['잊혀진 섬','코카트리스 킹','동쪽','16:15','','보스 젠 16:15',''],
+    ['잊혀진 섬','오우거 킹','북쪽','16:30','','보스 젠 16:30',''],
+    ['잊혀진 섬','드레이크 킹','동쪽 나무','16:45','','보스 젠 16:45',''],
+    ['잊혀진 섬','그레이트 미노타우로스','서쪽','17:00','','보스 젠 17:00',''],
+    ['잊혀진 섬','타이탄 골렘','출발방','17:15','','보스 젠 17:15',''],
+    ['잊혀진 섬','★ 에이센트 가디언 ★','','','','4주마다 젠','4주 주기']
+  ];
+  var sun = [
+    ['라스타바드','암살방 & 마령방','암살방 & 마령방','16:00','16:20','16:00 / 16:10 / 16:20',''],
+    ['라스타바드','마수방 & 명법방','마수방 & 명법방','16:30','16:50','16:30 / 16:10 / 16:50','원본 표기 16:10 — 16:40 여부 확인'],
+    ['공성전','공성전','켄트성 or 기정성','20:00','','20:00 ~','원본 표기 기정성 — 기란성 여부 확인'],
+    ['헬레이드','헬레이드','','','','','시간 미표기(시트에서 수정 가능)']
+  ];
+  var out = [];
+  function add(day, list){
+    list.forEach(function(r, i){
+      out.push({ id:'d'+(out.length+1), active:true, day:day, cat:r[0], name:r[1], loc:r[2], start:r[3], end:r[4], memo:r[5], order:(i+1)*10, note:r[6] });
+    });
+  }
+  ['월','화','수','목','금'].forEach(function(d){ add(d, common.concat([mid[d]], tail)); });
+  add('토', sat); add('일', sun);
+  return out;
+}
+
+/* ---------- 설정 (localStorage, 기기별) ---------- */
+var SETTINGS_KEY = 'gt_settings_v1';
+var DEFAULT_SETTINGS = { leads:[10], itemsOff:{}, quietOn:false, quietStart:'09:00', quietEnd:'18:00', allowQuietLord:false, pushOn:true };
+var S = {
+  tab:'today', weekDay:null,
+  settings:null, payload:null, savedAt:0, syncedAt:0, fromCache:false, fetchErr:false,
+  items:[], notice:null,
+  fired:{}, dayKey:'',
+  lordKind:'call', lordPin:'', lordUnlocked:false, lordConfirmOn:false,
+  permDefaultShown:false, deferredPrompt:null, osTab:'android',
+  quietState:null, lastTagsJson:'', pushGranted:false, osReady:false,
+  hist:[]
+};
+
+function loadSettings(){
+  var st = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+  try {
+    var raw = localStorage.getItem(SETTINGS_KEY);
+    if (raw) { var o = JSON.parse(raw); if (o && typeof o === 'object') { for (var k in o) st[k] = o[k]; } }
+  } catch (e) {}
+  if (!Array.isArray(st.leads)) st.leads = [10];
+  if (!st.itemsOff) st.itemsOff = {};
+  return st;
+}
+function saveSettings(){ try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(S.settings)); } catch (e) {} }
+
+/* ---------- KST 시간 도우미 ---------- */
+function kstParts(ms){
+  var t = (ms==null ? Date.now() : ms) + 9*3600*1000;
+  var d = new Date(t);
+  return { y:d.getUTCFullYear(), mo:d.getUTCMonth()+1, d:d.getUTCDate(), h:d.getUTCHours(), mi:d.getUTCMinutes(), s:d.getUTCSeconds(), dow:d.getUTCDay() };
+}
+function kstDayIdx(ms){ return (kstParts(ms).dow + 6) % 7; }
+function kstDateKey(ms){ var p = kstParts(ms); return p.y + '-' + pad2(p.mo) + '-' + pad2(p.d); }
+function kstDayBaseMs(ms){ var p = kstParts(ms); return Date.UTC(p.y, p.mo-1, p.d); }
+function toMin(hhmm){ if (!hhmm || hhmm.indexOf(':') < 0) return -1; var a = hhmm.split(':'); return parseInt(a[0],10)*60 + parseInt(a[1],10); }
+function todayStartMs(hhmm, nowMs){
+  var base = kstDayBaseMs(nowMs);
+  var m = toMin(hhmm); if (m < 0) return 0;
+  return base + m*60000 - 9*3600000;
+}
+/* 해당 요일(hh:mm)의 다음 시작 시각(nowMs 이상) */
+function nextOccurrenceMs(dayIdx, hhmm, nowMs){
+  var base = kstDayBaseMs(nowMs);
+  var todayIdx = kstDayIdx(nowMs);
+  var diff = (dayIdx - todayIdx + 7) % 7;
+  var m = toMin(hhmm);
+  var t = base + diff*86400000 + m*60000 - 9*3600000;
+  while (t < nowMs - 1000) t += 7*86400000;
+  return t;
+}
+function durMs(start, end){
+  var a = toMin(start), b = toMin(end);
+  if (a < 0 || b < 0) return 0;
+  var d = (b - a) * 60000;
+  if (d <= 0) d += 86400000;
+  return d;
+}
+function fmtRemain(ms){
+  if (ms < 0) ms = 0;
+  var s = Math.floor(ms/1000);
+  var h = Math.floor(s/3600), m = Math.floor((s%3600)/60), sec = s%60;
+  return pad2(h) + ':' + pad2(m) + ':' + pad2(sec);
+}
+function fmtRemainShort(ms){
+  if (ms < 0) ms = 0;
+  var s = Math.floor(ms/1000);
+  var h = Math.floor(s/3600), m = Math.floor((s%3600)/60), sec = s%60;
+  if (h > 0) return h + ':' + pad2(m) + ':' + pad2(sec);
+  return pad2(m) + ':' + pad2(sec);
+}
+function fmtClock(ms){ var p = kstParts(ms); return pad2(p.h) + ':' + pad2(p.mi); }
+function fmtAt(ms){ var p = kstParts(ms); return pad2(p.mo) + '/' + pad2(p.d) + ' ' + pad2(p.h) + ':' + pad2(p.mi); }
+function dayLabelFor(dayIdx, nowMs){
+  var today = kstDayIdx(nowMs);
+  var diff = (dayIdx - today + 7) % 7;
+  if (diff === 0) return '오늘';
+  if (diff === 1) return '내일';
+  if (diff === 2) return '모레';
+  return DAYS[dayIdx] + '요일';
+}
+
+/* ---------- 설정 조회 ---------- */
+function alarmAllowedFor(it){
+  if (!it.active || !it.start) return false;
+  if (S.settings.itemsOff[itemKey(it)]) return false;
+  return true;
+}
+/* 스케줄 선택 그룹(요일 공통 일정은 하나로 묶어서 선택) */
+function catRank(c){ var i = CAT_ORDER.indexOf(c); return i < 0 ? 90 : i; }
+function selGroups(){
+  var map = {}, order = [];
+  S.items.forEach(function(it){
+    if (!it.active || !it.start) return;
+    var gk = it.cat + '|' + it.name + '|' + it.start + '|' + (it.end || '');
+    if (!map[gk]) { map[gk] = { key:gk, cat:it.cat, name:it.name, start:it.start, end:it.end, keys:[] }; order.push(map[gk]); }
+    map[gk].keys.push(itemKey(it));
+  });
+  order.sort(function(a,b){ var d = catRank(a.cat) - catRank(b.cat); if (d) return d; d = toMin(a.start) - toMin(b.start); if (d) return d; return a.name < b.name ? -1 : a.name > b.name ? 1 : 0; });
+  return order;
+}
+function isQuietAt(ms){
+  var st = S.settings;
+  if (!st.quietOn) return false;
+  var a = toMin(st.quietStart), b = toMin(st.quietEnd);
+  if (a < 0 || b < 0 || a === b) return false;
+  var p = kstParts(ms); var cur = p.h*60 + p.mi;
+  if (a < b) return cur >= a && cur < b;
+  return cur >= a || cur < b; /* 자정 넘김 */
+}
+function effectiveLordOn(){
+  if (!S.settings.pushOn) return false;
+  if (!pushGranted()) return false;
+  if (isQuietAt(Date.now()) && !S.settings.allowQuietLord) return false;
+  return true;
+}
+function pushGranted(){
+  if (S.pushGranted) return true;
+  try { return ('Notification' in window) && Notification.permission === 'granted'; } catch (e) { return false; }
+}
+function pushDenied(){
+  try { return ('Notification' in window) && Notification.permission === 'denied'; } catch (e) { return false; }
+}
+
+/* ---------- 데이터 (SWR) ---------- */
+var CACHE_KEY = 'gt_schedule_cache_v1';
+function loadCache(){
+  try {
+    var raw = localStorage.getItem(CACHE_KEY); if (!raw) return null;
+    var o = JSON.parse(raw); if (!o || !o.payload || !Array.isArray(o.payload.items)) return null;
+    return o;
+  } catch (e) { return null; }
+}
+function saveCache(payload){
+  try { localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), payload: payload })); } catch (e) {}
+}
+function applyPayload(payload, meta){
+  if (!payload || !Array.isArray(payload.items)) return;
+  S.payload = payload;
+  S.items = payload.items;
+  S.notice = payload.notice || null;
+  if (meta && meta.savedAt) S.savedAt = meta.savedAt;
+  renderAll();
+}
+function fetchSchedule(fresh){
+  var url = API_URL + (API_URL.indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now() + (fresh ? '&fresh=1' : '');
+  return fetch(url, { cache:'no-store' }).then(function(r){ return r.json(); }).then(function(j){
+    if (!j || !j.ok || !Array.isArray(j.items)) throw new Error((j && j.error) || 'bad payload');
+    S.fetchErr = false; S.fromCache = false; S.syncedAt = Date.now();
+    saveCache(j);
+    applyPayload(j);
+    updateSyncState();
+    return j;
+  }).catch(function(err){
+    S.fetchErr = true;
+    updateSyncState();
+    throw err;
+  });
+}
+
+/* ---------- 렌더: 오늘 ---------- */
+function renderToday(nowMs){
+  var idx = kstDayIdx(nowMs);
+  var p = kstParts(nowMs);
+  $('todayDate').textContent = p.mo + '월 ' + p.d + '일';
+  var todayItems = S.items.filter(function(it){ return it.active && DAYS.indexOf(it.day) === idx; });
+  var timed = todayItems.filter(function(it){ return it.start; }).sort(function(a,b){ return (a.start<b.start?-1:a.start>b.start?1:0) || (a.order-b.order); });
+  var untimed = todayItems.filter(function(it){ return !it.start; }).sort(function(a,b){ return a.order-b.order; });
+  var list = timed.concat(untimed);
+  $('todayDow').textContent = DAYS[idx] + '요일';
+  var passN = timed.filter(function(it){ var s = todayStartMs(it.start, nowMs); var d = durMs(it.start, it.end); return !(s <= nowMs && d>0 && nowMs < s+d) && s + d <= nowMs; }).length;
+  $('todaySum').textContent = '일정 ' + list.length + '개 · 남음 ' + Math.max(0, list.length - passN);
+
+  var html = '';
+  if (!list.length) html = '<div class="ev-empty">오늘은 등록된 일정이 없어요.</div>';
+  var nextMarked = false;
+  list.forEach(function(it){
+    html += evCardHtml(it, nowMs, idx, {
+      isToday: true,
+      markNext: function(){ if (nextMarked) return false; nextMarked = true; return true; }
+    });
+  });
+  $('todayList').innerHTML = html;
+
+  renderNoticeBox();
+  renderPermBanner();
+  tickCards(nowMs);
+  $('todayTip').textContent = '';
+}
+function evCardHtml(it, nowMs, dayIdx, opt){
+  var cls = 'c-' + catCls(it.cat);
+  var st = 'upcoming';
+  var cdText = '';
+  var startMs = 0;
+  if (it.start) {
+    startMs = todayStartMs(it.start, nowMs);
+    /* if today tab: that day is today; if week tab: compute next occurrence for that weekday to label distance */
+    if (opt && opt.isToday) {
+      var d = durMs(it.start, it.end);
+      if (d > 0 && nowMs >= startMs && nowMs < startMs + d) st = 'live';
+      else if (nowMs >= startMs + d) st = 'past';
+      else st = 'upcoming';
+    } else {
+      st = 'week';
+    }
+  } else st = 'untimed';
+  var off = !!S.settings.itemsOff[itemKey(it)];
+  var meta = CAT_META[it.cat] || {};
+  var html = '<div class="ev ' + cls + ' ' + st + '" data-id="' + esc(it.id) + '" data-key="' + esc(itemKey(it)) + '" data-start="' + (it.start || '') + '" data-end="' + (it.end || '') + '">';
+  html += '<div class="ev-time">';
+  if (it.start) {
+    html += '<div class="t">' + esc(it.start) + '</div>' + (it.end ? '<span class="e">~' + esc(it.end) + '</span>' : '');
+  } else {
+    html += '<div class="t" style="font-size:15px;color:var(--muted)">미정</div><span class="e">시간</span>';
+  }
+  html += '</div>';
+  html += '<div class="ev-main">';
+  html += '<div class="ev-row1"><span class="ev-name">' + esc(it.name) + '</span><span class="cat cat-' + catCls(it.cat) + '">' + (meta.emoji||'') + ' ' + esc(catLabel(it.cat)) + '</span></div>';
+  if (it.loc) html += '<div class="ev-loc">📍 ' + esc(it.loc) + '</div>';
+  if (it.memo) html += '<div class="ev-memo">' + esc(it.memo) + '</div>';
+  if (it.note) html += '<div class="ev-note">' + esc(it.note) + '</div>';
+  html += '</div>';
+  html += '<div class="ev-side">';
+  if (opt && opt.isToday) html += '<span class="ev-cd ' + (st==='live'?'live':st==='past'?'past':'') + '">' + (st==='past' ? '지남' : '') + '</span>';
+  html += '<button type="button" class="bell ' + (off ? 'off' : 'on') + '" data-bell="' + esc(itemKey(it)) + '" aria-label="알림 켜기/끄기">' + (off ? '🔕' : '🔔') + '</button>';
+  html += '</div></div>';
+  return html;
+}
+
+function renderNoticeBox(){
+  var box = $('noticeBox');
+  if (!S.notice || !S.notice.text) { box.innerHTML = ''; return; }
+  var at = '';
+  if (S.notice.at) at = String(S.notice.at).replace(/^\d{4}-/, '').replace(/:\d\d$/, '');
+  box.innerHTML = '<div class="notice-banner">' +
+    '<div class="nb-top">📢 공지사항' + (at ? '<span class="nb-at">' + esc(at) + '</span>' : '') + '</div>' +
+    '<div class="nb-text">' + esc(S.notice.text) + '</div></div>';
+}
+function renderPermBanner(){
+  var box = $('permBannerBox');
+  if (pushGranted()) { box.innerHTML = ''; return; }
+  if (pushDenied()) {
+    box.innerHTML = '<div class="perm-banner" style="border-style:solid;border-color:rgba(239,68,68,.5)"><span class="pb-ic">🔕</span><div>알림이 <b>차단</b>되어 있어요 — 주소창 왼쪽 자물쇠 → 알림에서 허용해 주세요.</div></div>';
+    return;
+  }
+  box.innerHTML = '<button type="button" class="perm-banner" id="permBannerBtn"><span class="pb-ic">🔔</span><div><b>알림이 꺼져 있어요</b> — 보스 알림·군주 호출을 받으려면 허용!</div><span class="pb-go">알림 켜기</span></button>';
+  var b = $('permBannerBtn'); if (b) b.addEventListener('click', function(){ requestPushPermission(); });
+}
+
+/* ---------- 렌더: 주간 ---------- */
+function renderWeek(nowMs){
+  var todayIdx = kstDayIdx(nowMs);
+  if (S.weekDay == null) S.weekDay = todayIdx;
+  var chips = '';
+  DAYS.forEach(function(d, i){
+    chips += '<button type="button" class="dchip' + (i === S.weekDay ? ' on' : '') + '" data-day="' + i + '">' + d + '<small>' + catShortOfDay(i) + '</small>' + (i === todayIdx ? '<span class="tdot"></span>' : '') + '</button>';
+  });
+  $('dayChips').innerHTML = chips;
+  var di = S.weekDay;
+  var dayItems = S.items.filter(function(it){ return it.active && it.day === DAYS[di]; });
+  var timed = dayItems.filter(function(it){ return it.start; }).sort(function(a,b){ return (a.start<b.start?-1:a.start>b.start?1:0) || (a.order-b.order); });
+  var untimed = dayItems.filter(function(it){ return !it.start; }).sort(function(a,b){ return a.order-b.order; });
+  var list = timed.concat(untimed);
+  $('weekTitle').textContent = DAYS[di] + '요일';
+  $('weekSub').textContent = dayTagline(di);
+  $('weekSum').textContent = '일정 ' + list.length + '개';
+  var html = '';
+  if (!list.length) html = '<div class="ev-empty">이 요일에는 등록된 일정이 없어요.</div>';
+  list.forEach(function(it){ html += evCardHtml(it, nowMs, di, { isToday: di === todayIdx }); });
+  $('weekList').innerHTML = html;
+  if (di === todayIdx) tickCards(nowMs);
+}
+function catShortOfDay(i){
+  var d = DAYS[i]; var names = [];
+  S.items.forEach(function(it){ if (it.active && it.day === d && it.cat && names.indexOf(it.cat) < 0 && it.start) names.push(it.cat); });
+  if (names.indexOf('오만') >= 0) names = names.filter(function(n){ return n !== '오만'; });
+  var s = names.map(function(n){ return (n === '이벤트') ? '에카' : (n === '중간월드' ? '중간' : (n === '잊혀진 섬' ? '섬' : (n === '라스타바드' ? '라스타' : (n === '신념' ? '신념' : n)))); }).join('·');
+  return s || '오만';
+}
+function dayTagline(i){
+  var d = DAYS[i];
+  var mid = S.items.filter(function(it){ return it.active && it.day === d && (it.cat === '중간월드' || it.cat === '이벤트' || it.cat === '휴식'); })[0];
+  var extra = '';
+  if (d === '토') extra = '잊혀진 섬 16:00 ~ 17:15';
+  else if (d === '일') extra = '라스타바드 16:00 ~ 16:50 · 공성전 20:00';
+  else if (mid && mid.start) extra = catLabel(mid.cat) + ' ' + mid.start;
+  else if (mid) extra = catLabel(mid.cat);
+  return extra;
+}
+
+/* ---------- 렌더: 오늘 헤더(히어로) ---------- */
+function computeHero(nowMs){
+  var live = null, next = null;
+  S.items.forEach(function(it){
+    if (!it.active || !it.start) return;
+    var di = DAYS.indexOf(it.day); if (di < 0) return;
+    var tNext = nextOccurrenceMs(di, it.start, nowMs);
+    var tPrev = tNext - 7*86400000;
+    var d = durMs(it.start, it.end);
+    if (d > 0 && nowMs >= tPrev && nowMs < tPrev + d) {
+      if (!live || (tPrev + d) < live.endAt) live = { it: it, startAt: tPrev, endAt: tPrev + d };
+    } else {
+      if (!next || tNext < next.at) next = { it: it, at: tNext, prevEnd: tPrev + d, prevStart: tPrev };
+    }
+  });
+  if (live) return { mode:'live', it: live.it, startAt: live.startAt, target: live.endAt };
+  if (next) return { mode:'next', it: next.it, startAt: next.at, target: next.at, prevAt: next.prevEnd || next.prevStart };
+  return null;
+}
+function updateHero(nowMs){
+  var h = computeHero(nowMs);
+  var el = $('hero');
+  if (!h) { $('heroName').textContent = '등록된 일정이 없어요'; return; }
+  var it = h.it;
+  el.classList.toggle('live', h.mode === 'live');
+  $('heroLbl').textContent = h.mode === 'live' ? '🔴 진행 중' : '다음 보스';
+  var hc = $('heroCat'); hc.className = 'cat cat-' + catCls(it.cat); hc.textContent = (CAT_META[it.cat]||{}).emoji + ' ' + catLabel(it.cat);
+  $('heroName').textContent = it.name;
+  var di = DAYS.indexOf(it.day);
+  var dlab = dayLabelFor(di, nowMs);
+  var sub = [];
+  if (it.loc) sub.push('📍 ' + it.loc);
+  sub.push(it.start + (it.end ? ' ~ ' + it.end : '') + ' 시작');
+  $('heroSub').textContent = sub.join(' · ');
+  var remain = h.target - nowMs;
+  if (h.mode === 'live') {
+    $('heroCount').innerHTML = fmtRemain(remain) + '<small>남음 · 종료 ' + it.end + '</small>';
+  } else {
+    $('heroCount').innerHTML = fmtRemain(remain) + '<small>남음</small>';
+  }
+  var prog = 0;
+  if (h.mode === 'live') prog = (nowMs - h.startAt) / Math.max(1, h.target - h.startAt);
+  else {
+    var span = h.target - (h.prevAt || (h.target - 3600000));
+    if (span > 0) prog = (nowMs - (h.prevAt || (h.target - 3600000))) / span;
+  }
+  prog = Math.max(0, Math.min(1, prog));
+  $('heroBar').style.width = Math.round(prog * 100) + '%';
+  $('heroDay').textContent = dlab + ' (' + DAYS[di] + ') ' + it.start;
+  var todayLeft = 0;
+  var todayIdx = kstDayIdx(nowMs);
+  S.items.forEach(function(x){ if (x.active && x.start && DAYS.indexOf(x.day) === todayIdx && todayStartMs(x.start, nowMs) > nowMs) todayLeft++; });
+  $('heroMeta').textContent = '오늘 남은 일정 ' + todayLeft + '개';
+}
+
+/* ---------- 카운트다운 갱신 ---------- */
+function tickCards(nowMs){
+  var els = document.querySelectorAll('.ev[data-start]');
+  for (var i = 0; i < els.length; i++) {
+    var el = els[i];
+    var start = el.getAttribute('data-start'); if (!start) continue;
+    if (!el.classList.contains('upcoming') && !el.classList.contains('live') && !el.classList.contains('past')) continue; /* week tab의 다른 요일은 표시 안 함 */
+    var end = el.getAttribute('data-end');
+    var cd = el.querySelector('.ev-cd'); if (!cd) continue;
+    var s = todayStartMs(start, nowMs);
+    var d = durMs(start, end);
+    var card = el;
+    if (d > 0 && nowMs >= s && nowMs < s + d) {
+      el.classList.remove('upcoming', 'next'); el.classList.add('live');
+      cd.classList.add('live'); cd.classList.remove('past');
+      cd.textContent = '종료까지 ' + fmtRemainShort(s + d - nowMs);
+    } else if (nowMs >= s + d) {
+      if (!el.classList.contains('past')) { el.classList.remove('upcoming', 'live', 'next'); el.classList.add('past'); }
+      cd.classList.remove('live'); cd.classList.add('past');
+      cd.textContent = '지남';
+    } else {
+      if (!el.classList.contains('next')) el.classList.remove('past', 'live');
+      cd.classList.remove('live', 'past');
+      cd.textContent = fmtRemainShort(s - nowMs) + ' 후';
+    }
+  }
+  /* 다음 보스 카드 강조 */
+  var h = computeHero(nowMs);
+  var all = document.querySelectorAll('.ev');
+  for (var j = 0; j < all.length; j++) all[j].classList.remove('next');
+  if (h && h.mode === 'next') {
+    var k = DAYS.indexOf(h.it.day) === kstDayIdx(nowMs) ? document.querySelector('.ev[data-key="' + cssEsc(itemKey(h.it)) + '"]') : null;
+    if (k && !k.classList.contains('live') && !k.classList.contains('past')) k.classList.add('next');
+  }
+}
+function cssEsc(s){ return String(s).replace(/["\\]/g, '\\$&'); }
+
+/* ---------- 전체 렌더 ---------- */
+function renderAll(){
+  var nowMs = Date.now();
+  S.dayKey = kstDateKey(nowMs);
+  updateHero(nowMs);
+  renderToday(nowMs);
+  renderWeek(nowMs);
+  renderAlarmTab();
+  renderInstallTab();
+  updateQuietBadge(nowMs);
+}
+function switchTab(tab){
+  S.tab = tab;
+  ['today','week','alarm','install'].forEach(function(t){
+    var v = $('view' + t.charAt(0).toUpperCase() + t.slice(1));
+    if (v) v.classList.toggle('hidden', t !== tab);
+  });
+  document.querySelectorAll('.tabbar .tab').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tab') === tab); });
+  if (tab === 'today') { renderToday(Date.now()); }
+  if (tab === 'week') { renderWeek(Date.now()); }
+  if (tab === 'alarm') { renderAlarmTab(); }
+  if (tab === 'install') { renderInstallTab(); }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ---------- 알림 설정 탭 ---------- */
+function renderAlarmTab(){
+  var st = S.settings;
+  /* 푸시 상태 */
+  var chip = $('pushStateChip'), txt = $('pushStateText'), btn = $('btnAllowPerm');
+  if (pushGranted()) {
+    chip.className = 'cat cat-mid r'; chip.textContent = '✅ 허용됨';
+    txt.textContent = '알림 권한이 허용됐어요. 보스 알림과 👑 군주 호출·📢 공지 푸시를 받을 수 있어요.';
+    btn.textContent = '✅ 알림 허용됨'; btn.style.opacity = '.55';
+  } else if (pushDenied()) {
+    chip.className = 'cat cat-hel r'; chip.textContent = '⛔ 차단됨';
+    txt.textContent = '브라우저에서 알림이 차단돼 있어요. 주소창 왼쪽 자물쇠(사이트 설정) → 알림 → 허용으로 바꿔주세요.';
+    btn.textContent = '⛔ 알림 차단됨 (브라우저 설정에서 허용)'; btn.style.opacity = '.55';
+  } else {
+    chip.className = 'cat cat-oman r'; chip.textContent = '🔔 아직 안 허용';
+    txt.textContent = '아직 알림을 허용하지 않았어요. 아래 버튼을 눌러 허용해 주세요.';
+    btn.textContent = '🔔 알림 권한 허용하기'; btn.style.opacity = '1';
+  }
+  var sw = $('swPush'); if (sw) sw.checked = !!st.pushOn;
+
+  /* 리드타임 */
+  var leadHtml = '';
+  LEAD_OPTS.forEach(function(m){
+    var on = st.leads.indexOf(m) >= 0;
+    leadHtml += '<button type="button" class="chip' + (on ? ' on' : '') + '" data-lead="' + m + '">' + (m === 0 ? '정시(0분)' : m + '분 전') + '</button>';
+  });
+  $('leadChips').innerHTML = leadHtml;
+  $('leadSum').textContent = st.leads.length ? st.leads.slice().sort(function(a,b){return a-b;}).map(function(m){ return m===0?'정시':m+'분 전'; }).join(' · ') : '선택 없음';
+
+  /* 방해금지 */
+  $('swQuiet').checked = !!st.quietOn;
+  $('quietStart').value = st.quietStart || '09:00';
+  $('quietEnd').value = st.quietEnd || '18:00';
+  $('ckQuietLord').checked = !!st.allowQuietLord;
+  $('quietStart').disabled = !st.quietOn; $('quietEnd').disabled = !st.quietOn; $('ckQuietLord').disabled = !st.quietOn;
+
+  renderSelection();
+}
+
+/* ---------- 스케줄 선택(스케줄별 · 카테고리별 · 전체선택) ---------- */
+function renderSelection(){
+  var groups = selGroups();
+  var catMap = {};
+  groups.forEach(function(g){
+    if (!catMap[g.cat]) catMap[g.cat] = { on:0, total:0, keys:[] };
+    var c = catMap[g.cat];
+    g.keys.forEach(function(k){ c.keys.push(k); c.total++; if (!S.settings.itemsOff[k]) c.on++; });
+  });
+  var cats = Object.keys(catMap).sort(function(a,b){ return catRank(a) - catRank(b); });
+  var ch = '';
+  cats.forEach(function(c){
+    var e = catMap[c]; var allOn = e.on === e.total; var noneOn = e.on === 0;
+    ch += '<button type="button" class="chip' + (allOn ? ' on' : '') + '" data-cat="' + esc(c) + '"' + (noneOn ? ' style="opacity:.55"' : '') + '>' + ((CAT_META[c]||{}).emoji||'') + ' ' + esc(catLabel(c)) + ' <b>' + e.on + '/' + e.total + '</b></button>';
+  });
+  $('catChips').innerHTML = ch;
+
+  var html = '';
+  cats.forEach(function(c){
+    html += '<div style="margin-top:11px"><div class="hint" style="font-weight:900;color:var(--gold2);margin-bottom:4px">' + ((CAT_META[c]||{}).emoji||'') + ' ' + esc(catLabel(c)) + '</div><div class="item-grid">';
+    groups.filter(function(g){ return g.cat === c; }).forEach(function(g){
+      var offN = g.keys.filter(function(k){ return S.settings.itemsOff[k]; }).length;
+      var allOn = offN === 0, noneOn = offN === g.keys.length;
+      var lbl = (allOn ? '🔔 ' : noneOn ? '🔕 ' : '◐ ') + g.name + ' ' + g.start + (g.end ? '~' + g.end : '');
+      if (g.keys.length > 1) { if (noneOn || allOn) lbl += ' · ' + g.keys.length + '일'; else lbl += ' (' + (g.keys.length - offN) + '/' + g.keys.length + ')'; }
+      html += '<button type="button" class="chip sm' + (allOn ? ' on' : '') + '" data-group="' + esc(g.key) + '"' + (noneOn ? ' style="opacity:.55"' : '') + '>' + esc(lbl) + '</button>';
+    });
+    html += '</div></div>';
+  });
+  $('selGroups').innerHTML = html || '<div class="hint" style="margin-top:8px">선택할 수 있는 스케줄이 없어요.</div>';
+
+  var total = 0, on = 0;
+  groups.forEach(function(g){ g.keys.forEach(function(k){ total++; if (!S.settings.itemsOff[k]) on++; }); });
+  $('selSum').textContent = on + ' / ' + total + ' 선택';
+}
+function allSelectableKeys(){
+  var keys = [];
+  selGroups().forEach(function(g){ g.keys.forEach(function(k){ keys.push(k); }); });
+  return keys;
+}
+function selectAllSchedules(onOff){
+  var keys = allSelectableKeys();
+  if (onOff) S.settings.itemsOff = {};
+  else { var o = {}; keys.forEach(function(k){ o[k] = true; }); S.settings.itemsOff = o; }
+  saveSettings(); renderAlarmTab(); renderToday(Date.now());
+  toast(onOff ? '✅ 모든 스케줄 알림을 켰어요' : '⬜ 모든 스케줄 알림을 껐어요');
+}
+function toggleGroup(gk){
+  var g = null; selGroups().forEach(function(x){ if (x.key === gk) g = x; });
+  if (!g) return;
+  var offN = g.keys.filter(function(k){ return S.settings.itemsOff[k]; }).length;
+  var turnOn = offN > 0; /* 하나라도 꺼져 있으면 → 전부 켜기 */
+  g.keys.forEach(function(k){ if (turnOn) delete S.settings.itemsOff[k]; else S.settings.itemsOff[k] = true; });
+  saveSettings(); renderAlarmTab(); renderToday(Date.now());
+}
+function toggleCat(cat){
+  var keys = []; selGroups().forEach(function(g){ if (g.cat === cat) g.keys.forEach(function(k){ keys.push(k); }); });
+  if (!keys.length) return;
+  var offN = keys.filter(function(k){ return S.settings.itemsOff[k]; }).length;
+  var turnOn = offN > 0;
+  keys.forEach(function(k){ if (turnOn) delete S.settings.itemsOff[k]; else S.settings.itemsOff[k] = true; });
+  saveSettings(); renderAlarmTab(); renderToday(Date.now());
+}
+
+/* ---------- 설치 탭 ---------- */
+function renderInstallTab(){
+  var ua = navigator.userAgent || '';
+  var inKakao = /KAKAOTALK|KakaoTalk/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  $('kakaoWarn').classList.toggle('on', inKakao && !standalone);
+  $('standaloneOk').classList.toggle('on', standalone);
+  if (isIOS && S.osTab !== 'ios') S.osTab = 'ios';
+  document.querySelectorAll('.os-tab').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-os') === S.osTab); });
+  var steps;
+  if (S.osTab === 'ios') {
+    steps = [
+      '<b>사파리(Safari)</b>로 이 페이지를 열어요. (카카오톡 안이라면 ⋮ → 다른 브라우저로 열기)',
+      '아래쪽 <b>공유 버튼(⬆️)</b> → <b>홈 화면에 추가</b>를 누르세요.',
+      '오른쪽 위 <b>추가</b> → 홈 화면에 생긴 <b>우리가 개팀</b> 아이콘을 눌러 열면 끝!',
+      '처음 열면 <b>알림 허용</b>을 꼭 눌러주세요. (아이폰은 홈 화면 앱으로 열어야 푸시가 와요)'
+    ];
+  } else {
+    steps = [
+      '<b>크롬(Chrome)</b>으로 이 페이지를 열어요. (카카오톡 안이라면 오른쪽 위 ⋮ → 다른 브라우저로 열기)',
+      '오른쪽 위 <b>⋮</b> 메뉴 → <b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 누르세요.',
+      '홈 화면에 생긴 <b>우리가 개팀</b> 아이콘을 눌러 열면 끝!',
+      '처음 열면 <b>알림 허용</b>을 꼭 눌러주세요. (보스 알림 + 군주 호출 푸시)'
+    ];
+  }
+  $('installSteps').innerHTML = steps.map(function(s, i){ return '<li><span class="n">' + (i+1) + '</span><span>' + s + '</span></li>'; }).join('');
+  var btn = $('btnInstall');
+  btn.classList.toggle('hidden', !S.deferredPrompt || standalone);
+  $('appUrlText').textContent = APP_URL;
+  $('linkSheet').href = SHEET_URL;
+  var pm = $('permMeta');
+  pm.textContent = pushGranted() ? '✅ 허용됨' : (pushDenied() ? '⛔ 차단됨' : '🔔 아직 안 허용');
+  $('pushMeta').textContent = (pushGranted() ? (effectiveLordOn() ? '✅ 받는 중' : (S.settings.pushOn ? '🌙 방해금지로 잠시 끔' : '🔕 꺼짐')) : '알림 허용 필요');
+  $('syncMeta').textContent = syncMetaText();
+  updateSyncState();
+}
+function syncMetaText(){
+  if (!S.savedAt && !S.syncedAt) return '—';
+  var t = S.syncedAt || S.savedAt;
+  return fmtAt(t) + (S.fetchErr ? ' (오프라인 캐시)' : '');
+}
+function updateSyncState(){
+  var el = $('syncState'); if (!el) return;
+  if (S.fetchErr && S.payload) { el.textContent = '⚠ 시트 연동 실패 · 저장된 스케줄 표시 중 (' + fmtAt(S.savedAt || Date.now()) + ')'; }
+  else if (S.syncedAt) el.textContent = '✅ 시트와 동기화 · ' + fmtAt(S.syncedAt);
+  else if (S.savedAt) el.textContent = '저장된 스케줄 · ' + fmtAt(S.savedAt);
+  else el.textContent = '시트 불러오는 중…';
+  var sm = $('syncMeta'); if (sm) sm.textContent = syncMetaText();
+}
+function updateQuietBadge(nowMs){
+  var q = isQuietAt(nowMs);
+  var b = $('quietBadge'); if (b) b.classList.toggle('on', q);
+  if (S.quietState !== q) {
+    S.quietState = q;
+    if (q && S.settings.quietOn) { /* quiet mode entered */ }
+    syncPushTags();
+    if (S.tab === 'alarm') renderAlarmTab();
+  }
+}
+
+/* ---------- 알림 (로컬 스케줄) ---------- */
+var audioCtx = null;
+function unlockAudio(){
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(function(){});
+  } catch (e) {}
+}
+document.addEventListener('pointerdown', unlockAudio, { passive:true });
+function chime(kind){
+  if (!audioCtx) return;
+  try {
+    var seq = kind === 'lord' ? [[880,0],[1174.66,0.16],[1568,0.32]] : [[987.77,0],[1318.51,0.17]];
+    var t0 = audioCtx.currentTime + 0.02;
+    seq.forEach(function(p){
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'triangle'; o.frequency.value = p[0];
+      g.gain.setValueAtTime(0.0001, t0 + p[1]);
+      g.gain.exponentialRampToValueAtTime(0.22, t0 + p[1] + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + p[1] + 0.38);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(t0 + p[1]); o.stop(t0 + p[1] + 0.42);
+    });
+  } catch (e) {}
+}
+function vibrate(p){ try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+function showSystemNotification(title, body, tag, url){
+  if (!pushGranted()) return false;
+  var opt = { body: body, icon: 'icon-192.png', badge: 'icon-192.png', vibrate: [200,100,200], data: { url: url || APP_URL } };
+  if (tag) { opt.tag = tag; opt.renotify = true; }
+  try {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistration().then(function(reg){
+        if (reg && reg.showNotification) { reg.showNotification(title, opt).catch(function(){}); }
+        else { try { new Notification(title, opt); } catch (e) {} }
+      }).catch(function(){ try { new Notification(title, opt); } catch (e) {} });
+      return true;
+    }
+  } catch (e) {}
+  try { new Notification(title, opt); return true; } catch (e) { return false; }
+}
+function toast(msg, kind, ms){
+  var w = $('toastWrap'); if (!w) return;
+  var d = document.createElement('div');
+  d.className = 'toast' + (kind ? ' ' + kind : '');
+  d.textContent = msg;
+  w.appendChild(d);
+  setTimeout(function(){ try { d.remove(); } catch (e) {} }, ms || 3600);
+}
+
+function checkAlarms(nowMs){
+  if (!S.items.length) return;
+  var quiet = isQuietAt(nowMs);
+  var todayIdx = kstDayIdx(nowMs);
+  var dk = kstDateKey(nowMs);
+  var leads = S.settings.leads || [];
+  if (!leads.length) return;
+  var changed = false;
+  var firedKeys = Object.keys(S.fired);
+  for (var i = 0; i < firedKeys.length; i++) { if (firedKeys[i].indexOf(dk + '|') !== 0) { delete S.fired[firedKeys[i]]; changed = true; } }
+  if (quiet) { if (changed) saveFired(); return; }
+  if (!pushGranted()) { return; }
+  S.items.forEach(function(it){
+    if (!it.active || !it.start) return;
+    if (DAYS.indexOf(it.day) !== todayIdx) return;
+    if (!alarmAllowedFor(it)) return;
+    var startMs = todayStartMs(it.start, nowMs);
+    leads.forEach(function(lead){
+      var target = startMs - lead*60000;
+      if (nowMs >= target && nowMs < target + 50000) {
+        var key = dk + '|' + itemKey(it) + '|' + lead;
+        if (!S.fired[key]) { S.fired[key] = 1; changed = true; fireBossAlert(it, lead); }
+      }
+    });
+  });
+  if (changed) saveFired();
+}
+function saveFired(){ try { localStorage.setItem('gt_fired_v1', JSON.stringify(S.fired)); } catch (e) {} }
+function loadFired(){ try { var raw = localStorage.getItem('gt_fired_v1'); if (raw) S.fired = JSON.parse(raw) || {}; } catch (e) { S.fired = {}; } }
+
+function fireBossAlert(it, lead){
+  var when = lead === 0 ? '지금 시작!' : lead + '분 전';
+  var title = '⏰ ' + it.name + ' · ' + when;
+  var parts = [];
+  if (it.loc) parts.push(it.loc);
+  parts.push(it.start + (it.end ? ' ~ ' + it.end : ''));
+  if (it.memo) parts.push(it.memo);
+  var body = '[' + catLabel(it.cat) + '] ' + parts.join(' · ');
+  showSystemNotification(title, body, 'boss-' + itemKey(it) + '-' + lead, APP_URL);
+  chime('boss'); vibrate([200,100,200]);
+  toast('⏰ ' + it.name + ' ' + when, 'lord', 6000);
+}
+
+/* ---------- 퍼미션 / OneSignal ---------- */
+function onOneSignalReady(os){
+  S.osReady = true;
+  try {
+    S.pushGranted = !!(os.Notifications && os.Notifications.permission);
+    if (os.Notifications && os.Notifications.addEventListener) {
+      os.Notifications.addEventListener('permissionChange', function(granted){
+        S.pushGranted = !!granted;
+        afterPermissionChange();
+      });
+      os.Notifications.addEventListener('foregroundWillDisplay', function(ev){
+        /* 앱이 화면에 떠 있을 때 도착한 푸시 */
+        try {
+          var quiet = isQuietAt(Date.now());
+          if (quiet && !S.settings.allowQuietLord) { if (ev && ev.preventDefault) ev.preventDefault(); return; }
+          var n = ev && ev.notification;
+          var t = (n && n.title) || '우리가 개팀';
+          var b = (n && n.body) || '';
+          chime('lord'); vibrate([300,120,300]);
+          toast('👑 ' + t + (b ? ' — ' + b : ''), 'lord', 7000);
+        } catch (e) {}
+      });
+    }
+  } catch (e) {}
+  afterPermissionChange(true);
+  maybeAutoRequestPermission();
+}
+function afterPermissionChange(fromReady){
+  if (!S.settings) { if (pushGranted()) S.pushGranted = true; return; }
+  if (pushGranted()) { S.pushGranted = true; }
+  syncPushTags();
+  hidePermModalIfGranted();
+  renderPermBanner();
+  if (S.tab === 'alarm') renderAlarmTab();
+  if (S.tab === 'install') renderInstallTab();
+}
+function syncPushTags(){
+  var os = window.__OS; if (!os) return;
+  if (!pushGranted()) return;
+  var on = effectiveLordOn() ? '1' : '0';
+  var json = 'gaeteam|' + on;
+  if (json === S.lastTagsJson) return;
+  S.lastTagsJson = json;
+  try {
+    os.User.addTags({ gt_app: 'gaeteam', gt_call: on }).catch(function(){});
+  } catch (e) {}
+}
+function requestPushPermission(){
+  unlockAudio();
+  if (pushGranted()) { toast('이미 알림이 허용돼 있어요 🔔'); return; }
+  if (window.__OS && window.__OS.Notifications) {
+    window.__OS.Notifications.requestPermission().then(function(ok){
+      S.pushGranted = !!ok;
+      afterPermissionChange();
+      if (ok) toast('알림이 켜졌어요! 🔔 보스 알림 + 👑 군주 호출을 받을 수 있어요', 'good');
+      else if (pushDenied()) toast('알림이 차단됐어요. 브라우저 설정에서 허용해 주세요.', 'bad');
+    }).catch(function(){ fallbackRequest(); });
+  } else {
+    fallbackRequest();
+  }
+}
+function fallbackRequest(){
+  if (!('Notification' in window)) { toast('이 브라우저는 알림을 지원하지 않아요.', 'bad'); return; }
+  try {
+    Notification.requestPermission().then(function(p){
+      S.pushGranted = (p === 'granted');
+      afterPermissionChange();
+      if (p === 'granted') toast('알림이 켜졌어요! 🔔', 'good');
+    });
+  } catch (e) {}
+}
+var autoPermTried = false;
+function maybeAutoRequestPermission(){
+  if (autoPermTried) return; autoPermTried = true;
+  if (pushGranted() || pushDenied()) return;
+  /* 1) 자동으로 바로 허용 요청 시도 (탭 제스처 없으면 브라우저가 조용히 거절) */
+  if (window.__OS && window.__OS.Notifications && window.__OS.Notifications.requestPermission) {
+    try { window.__OS.Notifications.requestPermission().then(function(ok){ if (ok) { S.pushGranted = true; afterPermissionChange(); hidePermModalIfGranted(); toast('알림이 켜졌어요! 🔔', 'good'); } else { showPermModalIfNeeded(); } }).catch(function(){ showPermModalIfNeeded(); }); }
+    catch (e) { showPermModalIfNeeded(); }
+  } else if ('Notification' in window && Notification.permission === 'default') {
+    try { Notification.requestPermission().then(function(p){ if (p === 'granted') { S.pushGranted = true; afterPermissionChange(); hidePermModalIfGranted(); } else showPermModalIfNeeded(); }).catch(function(){ showPermModalIfNeeded(); }); }
+    catch (e) { showPermModalIfNeeded(); }
+  }
+  showPermModalIfNeeded();
+}
+function showPermModalIfNeeded(){
+  if (pushGranted() || pushDenied()) return;
+  var last = 0; try { last = parseInt(localStorage.getItem('gt_perm_dismiss_at') || '0', 10) || 0; } catch (e) {}
+  if (last && (Date.now() - last) < 6*3600*1000) return; /* 6시간 안에 '나중에' 누른 적 있으면 다시 안 띄움 */
+  $('permModal').classList.remove('hidden');
+  S.permDefaultShown = true;
+}
+function hidePermModalIfGranted(){
+  if (pushGranted()) { $('permModal').classList.add('hidden'); }
+  else if (pushDenied()) { $('permModal').classList.add('hidden'); }
+}
+
+/* ---------- 👑 군주 호출 모달 ---------- */
+function openLordModal(){
+  $('lordModal').classList.remove('hidden');
+  var savedPin = '';
+  try { savedPin = localStorage.getItem('gt_lord_pin') || ''; } catch (e) {}
+  if (savedPin) { S.lordPin = savedPin; S.lordUnlocked = true; showLordCompose(); }
+  else { S.lordUnlocked = false; $('lordPinView').classList.remove('hidden'); $('lordCompose').classList.add('hidden'); $('lordPinErr').textContent = ''; setTimeout(function(){ try { $('lordPinInput').focus(); } catch (e) {} }, 60); }
+}
+function closeLordModal(){ $('lordModal').classList.add('hidden'); }
+function showLordCompose(){
+  $('lordPinView').classList.add('hidden');
+  $('lordCompose').classList.remove('hidden');
+  $('lordConfirm').classList.add('hidden'); S.lordConfirmOn = false;
+  $('lordResult').textContent = '';
+  setLordKind(S.lordKind || 'call');
+  updateLordCount();
+  refreshLordInfo();
+}
+function setLordKind(kind){
+  S.lordKind = kind;
+  document.querySelectorAll('#lordKindSeg .segbtn').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-kind') === kind); });
+  var presets = $('lordPresets');
+  if (kind === 'call') {
+    presets.classList.remove('hidden');
+    presets.innerHTML = PRESETS.map(function(m){ return '<button type="button" class="chip preset" data-msg="' + esc(m) + '">' + esc(m) + '</button>'; }).join('');
+  } else {
+    presets.classList.add('hidden'); presets.innerHTML = '';
+  }
+  $('lordMsg').placeholder = kind === 'notice' ? '공지 내용을 입력하세요 (최대 120자) — 오늘 탭 상단에 고정 배너로 떠요' : '메시지를 입력하세요 (최대 120자)';
+  $('lordAsk').textContent = kind === 'notice' ? '📢 공지사항 보내기' : '📣 전원 호출 보내기';
+  $('lordAsk').className = (kind === 'notice' ? 'btn-gold big' : 'btn-crimson big');
+  $('lordConfirm').classList.add('hidden'); S.lordConfirmOn = false;
+}
+function updateLordCount(){
+  var v = $('lordMsg').value || '';
+  $('lordCount').textContent = v.length + ' / 120';
+}
+function refreshLordInfo(){
+  /* 현재 공지 */
+  var nn = $('lordNoticeNow');
+  if (S.notice && S.notice.text) nn.textContent = '📢 ' + S.notice.text + (S.notice.at ? '  (' + String(S.notice.at).replace(/^\d{4}-/, '').replace(/:\d\d$/, '') + ')' : '');
+  else nn.textContent = '현재 표시 중인 공지가 없어요.';
+  /* 최근 기록 */
+  fetch(API_URL + (API_URL.indexOf('?') >= 0 ? '&' : '?') + 'action=calls&t=' + Date.now(), { cache: 'no-store' })
+    .then(function(r){ return r.json(); }).then(function(j){
+      if (!j || !j.ok) throw new Error('fail');
+      var ul = $('lordHistory');
+      if (!j.calls || !j.calls.length) { ul.innerHTML = '<li>아직 발송 기록이 없어요.</li>'; return; }
+      ul.innerHTML = j.calls.map(function(c){
+        var ok = String(c.result || '').indexOf('성공') === 0;
+        return '<li><b>' + esc(String(c.at || '').replace(/^\d{4}-/, '')) + '</b> · ' + esc(c.kind || '') + ' · ' + esc(c.msg || '') + '<br><span class="' + (ok ? 'ok' : 'fail') + '">' + esc(String(c.result || '').slice(0, 70)) + '</span></li>';
+      }).join('');
+    }).catch(function(){ $('lordHistory').innerHTML = '<li>기록을 불러오지 못했어요.</li>'; });
+}
+function apiPost(body){
+  return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow' })
+    .then(function(r){ return r.json(); });
+}
+function lordAskSend(){
+  var msg = ($('lordMsg').value || '').replace(/\s+/g, ' ').trim();
+  var err = $('lordResult'); err.textContent = '';
+  if (!msg) { err.textContent = '메시지를 입력해 주세요.'; return; }
+  if (msg.length > 120) { err.textContent = '메시지는 120자까지 보낼 수 있어요.'; return; }
+  S.lordConfirmOn = true;
+  var isNotice = S.lordKind === 'notice';
+  $('lordConfirmTxt').textContent = (isNotice
+    ? '📢 이 내용을 공지사항으로 올리고 전원에게 푸시할까요?\n「' + msg + '」\n• 오늘 탭 상단 고정 배너에 표시돼요.'
+    : '📣 이 내용을 전원에게 긴급 호출로 보낼까요?\n「' + msg + '」\n• 알림을 켠 팀원 모두에게 즉시 푸시가 가요.');
+  $('lordConfirm').classList.remove('hidden');
+  $('lordAsk').classList.add('hidden');
+  $('lordSend').className = isNotice ? 'btn-gold' : 'btn-crimson';
+}
+function lordCancelSend(){
+  S.lordConfirmOn = false;
+  $('lordConfirm').classList.add('hidden');
+  $('lordAsk').classList.remove('hidden');
+}
+function lordDoSend(){
+  var msg = ($('lordMsg').value || '').replace(/\s+/g, ' ').trim();
+  var btn = $('lordSend'); if (btn.disabled) return;
+  btn.disabled = true; btn.textContent = '보내는 중…';
+  var kind = S.lordKind === 'notice' ? 'notice' : 'call';
+  apiPost({ action: 'sendLordCall', pin: S.lordPin, message: msg, kind: kind }).then(function(j){
+    btn.disabled = false;
+    if (j && j.ok) {
+      toast(kind === 'notice' ? '📢 공지사항을 보냈어요!' : '📣 전원 호출을 보냈어요!', 'good');
+      $('lordMsg').value = ''; updateLordCount();
+      lordCancelSend();
+      $('lordResult').textContent = '✅ 발송 완료 · ' + (j.recipients !== undefined ? ('대상 ' + j.recipients + '명') : '전송됨');
+      fetchSchedule(true).catch(function(){});
+      refreshLordInfo();
+    } else {
+      var e = (j && j.error) || 'ERROR';
+      if (e === 'WRONG_PIN') { lordLogout('PIN이 올바르지 않아요. 다시 입력해 주세요.'); }
+      else if (e === 'COOLDOWN') { $('lordResult').textContent = '⏳ 방금 보냈어요! ' + (j.retryAfter || 10) + '초 뒤에 다시 보내 주세요.'; lordCancelSend(); btn.textContent = '보내기 ✓'; }
+      else if (e === 'EMPTY_MESSAGE') { $('lordResult').textContent = '메시지를 입력해 주세요.'; lordCancelSend(); btn.textContent = '보내기 ✓'; }
+      else if (e === 'TOO_LONG') { $('lordResult').textContent = '메시지는 ' + (j.max || 120) + '자까지 보낼 수 있어요.'; lordCancelSend(); btn.textContent = '보내기 ✓'; }
+      else if (e === 'LOCKED') { $('lordResult').textContent = '⛔ PIN을 여러 번 틀려서 잠시 잠겼어요. 10분 뒤에 다시 시도해 주세요.'; lordCancelSend(); btn.textContent = '보내기 ✓'; }
+      else if (e === 'PUSH_FAILED' && String(j.detail||'').indexOf('not subscribed') >= 0) { $('lordResult').textContent = '아직 알림을 켠 팀원이 없어요 — 팀원들이 앱에서 알림을 허용하면 받을 수 있어요.'; lordCancelSend(); btn.textContent = '보내기 ✓'; }
+      else { $('lordResult').textContent = '❌ 발송 실패: ' + e + (j.detail ? ' · ' + String(j.detail).slice(0, 120) : ''); lordCancelSend(); btn.textContent = '보내기 ✓'; }
+    }
+  }).catch(function(err){
+    btn.disabled = false; btn.textContent = '보내기 ✓';
+    $('lordResult').textContent = '❌ 네트워크 오류로 발송하지 못했어요. 잠시 후 다시 시도해 주세요.';
+  });
+}
+function lordLogout(msg){
+  S.lordPin = ''; S.lordUnlocked = false;
+  try { localStorage.removeItem('gt_lord_pin'); } catch (e) {}
+  $('lordCompose').classList.add('hidden');
+  $('lordPinView').classList.remove('hidden');
+  $('lordPinInput').value = '';
+  $('lordPinErr').textContent = msg || '';
+}
+function lordClearNotice(){
+  if (!S.lordPin) { lordLogout(); return; }
+  $('lordResult').textContent = '공지를 내리는 중…';
+  apiPost({ action: 'clearNotice', pin: S.lordPin }).then(function(j){
+    if (j && j.ok) {
+      $('lordResult').textContent = '✅ 공지를 내렸어요 (' + (j.cleared || 0) + '건)';
+      fetchSchedule(true).catch(function(){});
+      refreshLordInfo();
+    } else if (j && j.error === 'WRONG_PIN') { lordLogout('PIN이 올바르지 않아요. 다시 입력해 주세요.'); }
+    else { $('lordResult').textContent = '❌ 공지 내리기 실패: ' + ((j && j.error) || 'ERROR'); }
+  }).catch(function(){ $('lordResult').textContent = '❌ 네트워크 오류'; });
+}
+
+/* ---------- 이벤트 바인딩 ---------- */
+function bindEvents(){
+  /* 탭 */
+  document.querySelectorAll('.tabbar .tab').forEach(function(b){
+    b.addEventListener('click', function(){ switchTab(b.getAttribute('data-tab')); });
+  });
+  /* 헤더 버튼 */
+  $('btnRefresh').addEventListener('click', function(){ manualRefresh(); });
+  $('btnRefresh2').addEventListener('click', function(){ manualRefresh(); });
+  $('btnLord').addEventListener('click', openLordModal);
+  /* 오늘 목록 이벤트 위임 */
+  document.addEventListener('click', function(ev){
+    var t = ev.target; if (!t || !t.closest) return;
+    var bell = t.closest('[data-bell]');
+    if (bell) { toggleItemBell(bell.getAttribute('data-bell')); return; }
+    var dchip = t.closest('.dchip');
+    if (dchip) { S.weekDay = parseInt(dchip.getAttribute('data-day'), 10); renderWeek(Date.now()); return; }
+    var lead = t.closest('[data-lead]');
+    if (lead) { toggleLead(parseInt(lead.getAttribute('data-lead'), 10)); return; }
+    var cchip = t.closest('[data-cat]');
+    if (cchip) { toggleCat(cchip.getAttribute('data-cat')); return; }
+    var gchip = t.closest('[data-group]');
+    if (gchip) { toggleGroup(gchip.getAttribute('data-group')); return; }
+    var preset = t.closest('.preset');
+    if (preset) { $('lordMsg').value = preset.getAttribute('data-msg'); updateLordCount(); lordCancelSend(); return; }
+    var seg = t.closest('#lordKindSeg .segbtn');
+    if (seg) { setLordKind(seg.getAttribute('data-kind')); return; }
+    var ost = t.closest('.os-tab');
+    if (ost) { S.osTab = ost.getAttribute('data-os'); renderInstallTab(); return; }
+  });
+  /* 알림 설정 */
+  $('btnSelectAll').addEventListener('click', function(){ selectAllSchedules(true); });
+  $('btnSelectNone').addEventListener('click', function(){ selectAllSchedules(false); });
+  $('btnAllowPerm').addEventListener('click', requestPushPermission);
+  $('swPush').addEventListener('change', function(){ S.settings.pushOn = this.checked; saveSettings(); syncPushTags(); renderAlarmTab(); renderInstallTab(); toast(this.checked ? '👑 군주 호출 푸시를 받아요' : '👑 군주 호출 푸시를 꺼요'); });
+  $('swQuiet').addEventListener('change', function(){ S.settings.quietOn = this.checked; saveSettings(); syncPushTags(); renderAlarmTab(); });
+  $('quietStart').addEventListener('change', function(){ S.settings.quietStart = this.value || '09:00'; saveSettings(); });
+  $('quietEnd').addEventListener('change', function(){ S.settings.quietEnd = this.value || '18:00'; saveSettings(); });
+  $('ckQuietLord').addEventListener('change', function(){ S.settings.allowQuietLord = this.checked; saveSettings(); syncPushTags(); renderInstallTab(); });
+  $('btnTestAlarm').addEventListener('click', function(){
+    unlockAudio();
+    if (!pushGranted()) { toast('먼저 알림 권한을 허용해 주세요 🔔', 'bad'); requestPushPermission(); return; }
+    if (isQuietAt(Date.now())) { toast('🌙 방해금지 시간이라 테스트 알림이 울리지 않아요'); return; }
+    showSystemNotification('🔔 테스트 알림 — 우리가 개팀', '보스 젠 10분 전 알림은 이렇게 와요!', 'test-alarm', APP_URL);
+    chime('boss'); vibrate([200,100,200]);
+    toast('🔔 테스트 알림을 보냈어요!', 'good');
+  });
+  /* 설치 탭 */
+  $('btnInstall').addEventListener('click', function(){
+    if (!S.deferredPrompt) return;
+    S.deferredPrompt.prompt();
+    S.deferredPrompt.userChoice.then(function(c){ S.deferredPrompt = null; renderInstallTab(); toast(c && c.outcome === 'accepted' ? '📲 설치를 시작했어요' : '설치를 취소했어요'); });
+  });
+  $('linkShare').addEventListener('click', function(){
+    var doCopy = function(){ var ta = document.createElement('textarea'); ta.value = APP_URL; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast('🔗 링크를 복사했어요! 카톡에 붙여넣기 하세요', 'good'); } catch (e) {} ta.remove(); };
+    if (navigator.share) { navigator.share({ title: '우리가 개팀 월드 스케줄', text: '리니지M 월드 보스 스케줄 · 알림 · 군주 호출 앱', url: APP_URL }).catch(function(){}); }
+    else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(APP_URL).then(function(){ toast('🔗 링크를 복사했어요! 카톡에 붙여넣기 하세요', 'good'); }).catch(doCopy);
+    else doCopy();
+  });
+  $('btnCopyLink').addEventListener('click', function(){
+    var done = function(){ toast('🔗 링크를 복사했어요!', 'good'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(APP_URL).then(done).catch(fallbackCopy);
+    else fallbackCopy();
+    function fallbackCopy(){ var ta = document.createElement('textarea'); ta.value = APP_URL; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} ta.remove(); }
+  });
+  /* 퍼미션 모달 */
+  $('permAllow').addEventListener('click', function(){ unlockAudio(); requestPushPermission(); });
+  $('permLater').addEventListener('click', function(){ try { localStorage.setItem('gt_perm_dismiss_at', String(Date.now())); } catch (e) {} $('permModal').classList.add('hidden'); });
+  /* 군주 모달 */
+  $('lordClose').addEventListener('click', closeLordModal);
+  $('lordModal').addEventListener('click', function(e){ if (e.target === $('lordModal')) closeLordModal(); });
+  $('lordPinGo').addEventListener('click', function(){ tryLordPin(); });
+  $('lordPinInput').addEventListener('keydown', function(e){ if (e.key === 'Enter') tryLordPin(); });
+  $('lordMsg').addEventListener('input', function(){ updateLordCount(); lordCancelSend(); });
+  $('lordAsk').addEventListener('click', lordAskSend);
+  $('lordCancel').addEventListener('click', lordCancelSend);
+  $('lordSend').addEventListener('click', lordDoSend);
+  $('lordLogout').addEventListener('click', function(){ lordLogout(''); });
+  $('lordClearNotice').addEventListener('click', lordClearNotice);
+  /* PWA install prompt */
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); S.deferredPrompt = e; renderInstallTab(); });
+  window.addEventListener('appinstalled', function(){ S.deferredPrompt = null; toast('📲 앱 설치 완료! 홈 화면에서 열어보세요', 'good'); renderInstallTab(); });
+  /* 돌아왔을 때 갱신 */
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) { renderAll(); fetchSchedule().catch(function(){}); } });
+  window.addEventListener('focus', function(){ updateHero(Date.now()); });
+}
+function tryLordPin(){
+  var v = ($('lordPinInput').value || '').trim();
+  if (!v) { $('lordPinErr').textContent = 'PIN을 입력해 주세요.'; return; }
+  S.lordPin = v; S.lordUnlocked = true;
+  if ($('lordRemember').checked) { try { localStorage.setItem('gt_lord_pin', v); } catch (e) {} }
+  $('lordPinErr').textContent = '';
+  showLordCompose();
+}
+function toggleItemBell(key){
+  var st = S.settings;
+  if (st.itemsOff[key]) delete st.itemsOff[key]; else st.itemsOff[key] = true;
+  saveSettings();
+  renderToday(Date.now());
+  if (S.tab === 'alarm') renderAlarmTab();
+  toast(st.itemsOff[key] ? '🔕 이 일정 알림을 꺼요' : '🔔 이 일정 알림을 켜요');
+}
+function toggleLead(m){
+  var st = S.settings; var i = st.leads.indexOf(m);
+  if (i >= 0) st.leads.splice(i, 1); else st.leads.push(m);
+  st.leads.sort(function(a,b){ return a - b; });
+  saveSettings(); renderAlarmTab();
+}
+function manualRefresh(){
+  toast('↻ 시트에서 새로 불러오는 중…');
+  fetchSchedule(true).then(function(){ toast('✅ 최신 스케줄로 업데이트했어요', 'good'); }).catch(function(){ toast('⚠ 시트 연동에 실패했어요 — 저장된 스케줄을 보여줘요', 'bad'); });
+}
+
+/* ---------- 부팅 ---------- */
+function boot(){
+  S.settings = loadSettings();
+  loadFired();
+  /* 1) 캐시 즉시 렌더 (0.1초) */
+  var c = loadCache();
+  if (c) { S.savedAt = c.savedAt || 0; S.fromCache = true; applyPayload(c.payload, c); }
+  else { applyPayload({ ok:true, updatedAt:null, notice:null, items: buildDefaultItems() }, null); }
+  updateSyncState();
+  bindEvents();
+  /* 2) 백그라운드 새로고침 */
+  fetchSchedule().catch(function(){});
+  /* 3) 1초 틱: 카운트다운 · 알림 · 자정 넘김 · 방해금지 배지 */
+  setInterval(function(){
+    var now = Date.now();
+    var dk = kstDateKey(now);
+    if (dk !== S.dayKey) { S.dayKey = dk; renderAll(); }
+    updateHero(now);
+    tickCards(now);
+    updateQuietBadge(now);
+    checkAlarms(now);
+  }, 1000);
+  /* 4) 시트 자동 재동기화 (60초마다, 화면이 보일 때만) */
+  setInterval(function(){ if (!document.hidden) fetchSchedule().catch(function(){}); }, 60000);
+  /* 5) 첫 실행 알림 모달 */
+  setTimeout(function(){
+    if (!pushGranted() && !pushDenied()) showPermModalIfNeeded();
+  }, 700);
+  /* 6) OneSignal SDK가 늦게 떠도 5초 안에 안 뜨면 직접 퍼미션 시도 */
+  setTimeout(function(){ if (!S.osReady) maybeAutoRequestPermission(); }, 5000);
+  /* 7) 서비스워커 */
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  }
+  /* 첫 터치에서 오디오 깨우기 */
+  document.addEventListener('pointerdown', function once(){ unlockAudio(); document.removeEventListener('pointerdown', once); }, { once:true });
+}
+document.addEventListener('DOMContentLoaded', boot);
+</script>
+</body>
+</html>
